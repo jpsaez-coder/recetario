@@ -345,6 +345,20 @@ a.web{background:var(--noche);color:#FFFFFF;border-radius:14px}a.web b{font-fami
 .nueva,.remind,.aporta,.ai{border:0;border-radius:14px}
 .intro h2{font-family:var(--f-tit);text-transform:uppercase;letter-spacing:.03em}
 .ttab td.si{background:#2E8B57}
+/* Inicio: pasos, opciones con dibujo y botones fijos abajo (todas las pantallas) */
+.pasos{list-style:none;display:flex;gap:6px;margin:10px 0 2px;padding:0;counter-reset:none}
+.pasos li{flex:1;position:relative}
+.pasos li+li::before{content:"";position:absolute;left:-6px;top:50%;width:6px;height:2px;background:var(--line)}
+.pasos button{width:100%;display:flex;align-items:center;gap:6px;justify-content:center;background:var(--bg);border:0;border-radius:999px;padding:6px 8px;font:600 13px/1.2 var(--f-txt,inherit);color:var(--ink)}
+.pn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--pine);color:var(--pine-ink);font:700 12px/1 var(--f-txt,inherit);letter-spacing:0}
+.inicio .isec{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);scroll-margin-top:12px}
+.opcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.opcs.c4{grid-template-columns:repeat(4,1fr)}
+.opc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 4px 8px;background:var(--bg);border:1.5px solid transparent;border-radius:12px;font:600 13px/1.2 var(--f-txt,inherit);color:var(--ink);text-align:center}
+.opc svg{width:28px;height:28px;color:var(--pine)}
+.opc[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}.opc[aria-pressed="true"] svg{color:var(--sol,var(--pine-ink))}
+.people.corto{display:inline-flex}
+.inicio .iacc{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;gap:8px;background:var(--surface);margin:14px -14px -14px;padding:10px 14px;border-top:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:0 -6px 14px rgba(50,34,24,.08)}
+.inicio .iacc .btn.big{flex:1;margin:0;padding:12px 8px;font-size:16px;min-height:46px}
 /* ordenador (1100 px o más): menú a un lado y dos columnas. En el móvil no cambia nada. */
 @media (min-width:1100px){
 main{max-width:1200px;padding:20px 24px 40px 244px}
@@ -354,9 +368,13 @@ nav.tabs button[aria-selected="true"]{background:rgba(255,255,255,.1)}
 .sheet,.toast{left:calc(50% + 110px);width:680px;transform:translateX(-50%)}
 .sheet{bottom:24px;max-height:70vh}.toast{bottom:24px}
 /* Inicio: la salida y el grupo, lado a lado */
-.inicio .icols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
-.inicio .iacc{display:flex;gap:12px;justify-content:flex-end;border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
-.inicio .iacc .btn.big{display:inline-block;width:auto;min-width:220px;padding:11px 22px;font-size:16px;min-height:44px;margin-top:8px}
+.inicio .icols{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:0 32px}
+.inicio .iacc{bottom:0;justify-content:flex-end;margin:16px -18px -18px;padding:12px 18px}
+.inicio .iacc .btn.big{flex:none;width:auto;min-width:220px;padding:11px 22px}
+.inicio{padding:18px}
+.inicio .pasos{display:none}
+header.top.banda{padding:12px 16px;min-height:0;margin-bottom:12px}
+header.top.banda::after{height:52px;width:130px}
 /* Recetas: dos columnas; la receta abierta ocupa todo el ancho */
 #app[data-tab="recetas"]{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}
 #app[data-tab="recetas"]>*{grid-column:1/-1}
@@ -892,25 +910,39 @@ const vTus=()=>`<details class="card plg tus" data-k="tus"${U.det&&U.det.tus?" o
   <label class="f" for="pegar">O pega aquí una receta (de una web, un mensaje…)</label><textarea id="pegar" rows="4" placeholder="Título, ingredientes y pasos, tal cual"></textarea>
   <div class="row" style="margin-top:6px"><button class="btn alt sm" data-act="pegarLeer">Leer receta</button></div>
   ${U.ioMsg?`<p class="msg">${esc(U.ioMsg)}</p>`:""}</details>`;
+/* dibujos de las opciones de Inicio (trazo como el resto de iconos) */
+const OPIC={ruta:'<path d="M8 7V5a4 4 0 0 1 8 0v2"/><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 13h6v4H9z"/>',
+ reunion:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ finde:'<path d="M2 20h20"/><path d="M12 4 3 20"/><path d="M12 4l9 16"/><path d="M12 12l-3 8M12 12l3 8"/>',
+ "Sin cocinar":'<path d="M12 7c-2-2-7-1.5-7 4 0 4 3 9 5 9 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-5 5-9 0-5.5-5-6-7-4z"/><path d="M12 7c0-2 1-3.5 3-4"/>',
+ Hornillo:'<path d="M4 8h16"/><path d="M6 8v4a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/><path d="M12 22c-1.5 0-2.5-1-2.5-2.3 0-1.2 1.2-1.7 2.5-3 1.3 1.3 2.5 1.8 2.5 3 0 1.3-1 2.3-2.5 2.3z"/>',
+ Fuego:'<path d="M12 15c-2.5 0-4-1.6-4-3.8 0-2.6 2.4-3.6 4-7.2 1.6 3.6 4 4.6 4 7.2 0 2.2-1.5 3.8-4 3.8z"/><path d="M4 21l16-4M4 17l16 4"/>',
+ Horno:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><rect x="7" y="12" width="10" height="5" rx="1"/><path d="M7 6.5h.01M10 6.5h.01"/>'};
+const opIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${OPIC[k]||""}</svg>`;
 const vInicio=()=>{U.f=U.f||{};const t=all(),m=planIds().length,sal=SALIDAS[S.salida]?S.salida:"finde",
   f2=Object.assign({},U.f,{donde:U.f.donde==null?DONDE[sal]:U.f.donde}),
   n=t.filter(r=>FACETS.every(x=>!f2[x.k]||(r.categories||[]).includes(f2[x.k]))).length,
-  ch=v=>`<button class="chip" aria-pressed="${U.f.coc===v}" data-act="inicioF" data-k="coc" data-v="${esc(v)}">${esc(v)}</button>`;
+  ch=v=>`<button class="opc" aria-pressed="${U.f.coc===v}" data-act="inicioF" data-k="coc" data-v="${esc(v)}">${opIc(v)}<span>${esc(v)}</span></button>`,
+  sec=(i,id,t)=>`<h3 class="isec" id="${id}"><span class="pn">${i}</span>${t}</h3>`,
+  pasos=[["p-salida","La salida"],["p-grupo","El grupo"],["p-cocina","La cocina"]];
   return `<div class="card inicio"><h2>Prepara tu comida</h2>
+  <ol class="pasos">${pasos.map(([id,t],i)=>`<li><button data-act="paso" data-k="${id}"><span class="pn">${i+1}</span>${t}</button></li>`).join("")}</ol>
   <div class="icols"><div class="icol">
-  <h3 class="isec">La salida</h3>
-  <div class="ifila"><label>¿Dónde?</label><div class="chips wr">${vSalida(null,"ctl")}</div></div>
+  ${sec(1,"p-salida","La salida")}
+  <div class="ifila"><label>¿Dónde?</label><div class="opcs">${vSalida(null,"ctl")}</div></div>
   ${sal==="finde"?`<div class="ifila"><label>¿Tenéis nevera?</label><div class="chips wr"><button class="chip" aria-pressed="${!!S.nevera}" data-act="neveraSet" data-v="1">Sí</button><button class="chip" aria-pressed="${!S.nevera}" data-act="neveraSet" data-v="0">No</button></div></div>`:""}
-  <div class="ifila"><label>¿Cómo cocináis?</label><div class="chips wr">${FACETS[2].v.map(ch).join("")}</div></div>
-  <div class="ifila"><label>Días</label><div class="people"><button class="step" data-act="dias" data-d="-1" aria-label="Menos días">−</button><b class="cnt" style="text-align:center">${S.dias||1}</b><button class="step" data-act="dias" data-d="1" aria-label="Más días">+</button></div></div>
+  <div class="ifila"><label>Días</label><div class="people corto"><button class="step" data-act="dias" data-d="-1" aria-label="Menos días">−</button><b class="cnt" style="text-align:center">${S.dias||1}</b><button class="step" data-act="dias" data-d="1" aria-label="Más días">+</button></div></div>
   </div><div class="icol">
-  <h3 class="isec">El grupo</h3>
+  ${sec(2,"p-grupo","El grupo")}
   <div class="ifila"><label>Personas</label><div class="grp" style="margin-top:0"><div class="people" aria-label="12 años o más"><small>+12 años</small><button class="step" data-act="pm" data-d="-1" aria-label="Menos mayores">−</button><input class="cnt" type="number" inputmode="numeric" min="0" max="999" value="${S.people}" data-act="nPeople" aria-label="Número de personas de 12 años o más"><button class="step" data-act="pm" data-d="1" aria-label="Más mayores">+</button></div>
    <div class="people" aria-label="Hasta 11 años"><small>-12 años</small><button class="step" data-act="pk" data-d="-1" aria-label="Menos niños">−</button><input class="cnt" type="number" inputmode="numeric" min="0" max="999" value="${S.kids||0}" data-act="nKids" aria-label="Número de niños hasta 11 años"><button class="step" data-act="pk" data-d="1" aria-label="Más niños">+</button></div></div></div>
   <div class="ifila"><label>Vegetarianos</label>${vVeg(null,"ctl")}</div>
   <div class="ifila"><label>Alergias e intolerancias</label>${vAlergias(null,"ctl")}</div>
+  </div><div class="icol">
+  ${sec(3,"p-cocina","La cocina")}
+  <div class="ifila"><label>¿Cómo cocináis?</label><div class="opcs c4">${FACETS[2].v.map(ch).join("")}</div><p class="msg">Elige una o déjalo sin marcar para ver todas.</p></div>
   </div></div><div class="iacc"><button class="btn big" data-act="inicioGo">Ver ${n} receta${n===1?"":"s"}</button>
-  <button class="btn alt big" data-act="tab" data-k="menu">${m?`Ir a mi menú (${m})`:"Ir a mi menú"}</button></div></div>`};
+  <button class="btn alt big" data-act="tab" data-k="menu">${m?`Ver mi menú (${m})`:"Ver mi menú"}</button></div></div>`};
 function vPick(id){
   const r=getR(id)||getM(id);if(!r)return "";
   const D=S.dias||1,pl=S.plan||{},sug=m=>{const x=MOM_DE[r.categories.find(c=>MOM_DE[c])];return x===m||(x==="Comida"&&m==="Cena")};
@@ -1464,7 +1496,7 @@ function vAlergias(rs,mode){
 }
 function vSalida(rs,mode){
   const s=SALIDAS[S.salida]?S.salida:"finde";
-  if(mode==="ctl")return `${Object.entries(SALIDAS).map(([k,v])=>`<button class="chip" aria-pressed="${s===k}" data-act="salida" data-k="${k}">${k==="reunion"?"Reunión o casa":v.n}</button>`).join("")}`;
+  if(mode==="ctl")return `${Object.entries(SALIDAS).map(([k,v])=>`<button class="opc" aria-pressed="${s===k}" data-act="salida" data-k="${k}">${opIc(k)}<span>${k==="reunion"?"Reunión o casa":v.n}</span></button>`).join("")}`;
   const ent=planEntries().map(e=>({...e,r:getM(e.id)})).filter(e=>e.r);
   const sr=sueltosRecipe(RAC(),HEADS());if(sr)ent.push({r:sr,d:0});
   const grp={ruta:[],finde:[]};
@@ -1903,6 +1935,7 @@ document.addEventListener("click",async e=>{
   if(a==="intro"){intro(0);return}
   if(a==="inicioGo"){U.f=U.f||{};if(U.f.donde==null)U.f.donde=DONDE[SALIDAS[S.salida]?S.salida:"finde"];U.tab="recetas";render();window.scrollTo&&window.scrollTo(0,0);return}
   if(a==="quitaF"){U.f=U.f||{};U.f[b.dataset.k]="";render();return}
+  if(a==="paso"){const el=document.getElementById(b.dataset.k);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(a==="inicioF"){U.f=U.f||{};const k=b.dataset.k,v=b.dataset.v;U.f[k]=U.f[k]===v?"":v;render();return}
   if(a==="irBas"){U.tab="menu";U.det=U.det||{};U.det.bas=true;render();const x=document.querySelector('details[data-k="bas"]');if(x)x.scrollIntoView({block:"start"});return}
   if(a==="imprimir"){imprimir();return}
