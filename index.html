@@ -402,15 +402,15 @@ header.top.banda .ppl{margin:0;width:auto}
 main{max-width:1200px;padding:96px 28px 48px}
 .inicio{padding:34px 36px 0;border-left:0;border-radius:22px;box-shadow:0 10px 30px rgba(50,34,24,.08)}
 .inicio>h2{font-size:44px;line-height:1;letter-spacing:.01em;margin-bottom:6px}
-.inicio>h2::after{content:"Cuatro datos y te sale el menú, la lista de la compra y el presupuesto.";display:block;font:400 16px/1.4 var(--f-txt);color:var(--mute);margin-top:10px;letter-spacing:0}
+.inicio>h2::after{content:"Cuatro datos y te sale el menú, la lista de la compra y el presupuesto.";display:block;font:400 16px/1.4 var(--f-txt);color:var(--mute);margin-top:10px;letter-spacing:0;text-transform:none;font-family:var(--f-txt)}
 .inicio .icols{gap:0 44px;margin-top:8px}
 .opc{min-height:96px}.opc svg{width:34px;height:34px}
 .inicio .iacc{margin:22px -36px 0;padding:16px 36px;background:var(--banda);border:0;border-radius:0 0 22px 22px}
 .inicio .iacc .btn.big{background:var(--sol);color:var(--noche)}
 .inicio .iacc .btn.alt.big{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 /* Recetas en mosaico de tres columnas */
-#app[data-tab="recetas"]{grid-template-columns:repeat(3,1fr);column-gap:16px}
-#app[data-tab="recetas"]>.card.rc:not(.abierta){padding:0;overflow:hidden;border-left:0;border-radius:18px;margin:0 0 16px;height:auto;position:relative;display:flex;flex-direction:column}
+#app[data-tab="recetas"]{grid-template-columns:repeat(3,1fr);column-gap:16px;align-items:stretch}
+#app[data-tab="recetas"]>.card.rc:not(.abierta){padding:0;overflow:hidden;border-left:0;border-radius:18px;margin:0 0 16px;height:calc(100% - 16px);position:relative;display:flex;flex-direction:column}
 #app[data-tab="recetas"]>.card.rc:not(.abierta) .rcab{display:block}
 #app[data-tab="recetas"]>.card.rc:not(.abierta) .rtit{display:block;width:100%;text-align:left;background:none;border:0;padding:0}
 #app[data-tab="recetas"]>.card.rc:not(.abierta) .pico{display:flex;align-items:center;justify-content:center;width:100%;height:112px;border-radius:0;background:var(--pp)}
