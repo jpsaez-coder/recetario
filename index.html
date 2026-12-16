@@ -388,6 +388,39 @@ header.top.banda::after{height:52px;width:130px}
 #app[data-tab="guia"]>*{min-width:0}
 #app[data-tab="guia"]>header,#app[data-tab="guia"]>.nueva,#app[data-tab="guia"]>.row{grid-column:1/-1}
 }
+/* MUESTRA B «Panel»: barra lateral oscura a toda altura, título grande por sección, tarjetas con color (solo ordenador) */
+@media (min-width:1100px){
+nav.tabs{top:0;bottom:0;left:0;right:auto;width:248px;transform:none;flex-direction:column;justify-content:flex-start;gap:6px;padding:96px 16px 16px;border-radius:0;background:var(--banda);z-index:7}
+nav.tabs::before{content:"RECETA" "RIO";position:absolute;top:30px;left:26px;font:700 26px/1 var(--f-tit);letter-spacing:.03em;color:#fff}
+nav.tabs button{flex:none;text-align:left;padding:14px 16px;font-size:16px;border-radius:12px}
+nav.tabs button[aria-selected="true"]{background:var(--sol);color:var(--noche)}
+header.top.banda{background:transparent;margin:0 0 22px;padding:0;overflow:visible;flex-direction:row;align-items:center;justify-content:space-between;min-height:0}
+header.top.banda::after{display:none}
+header.top.banda>div:first-child{display:none}
+header.top.banda::before{content:"¿Qué cocinamos?";font:700 46px/1 var(--f-tit);color:var(--ink);letter-spacing:.01em;text-transform:uppercase}
+#app[data-tab="recetas"] header.top.banda::before{content:"Recetas"}
+#app[data-tab="menu"] header.top.banda::before{content:"Tu menú"}
+#app[data-tab="guia"] header.top.banda::before{content:"Guía"}
+header.top.banda .ppl{margin:0;width:auto;background:var(--pine);color:#fff;border-radius:999px;padding:8px 16px}
+main{max-width:none;margin:0 0 0 248px;padding:40px 56px 56px;min-height:100vh}
+.sheet,.toast{left:calc(50% + 124px)}
+.inicio{border-left:0;background:transparent;border:0;padding:0}
+.inicio>h2{display:none}
+.inicio .icols{gap:20px;grid-template-columns:1fr 1.1fr 1fr}
+.inicio .icol{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 22px 14px}
+.inicio .icol:nth-child(1){border-top:6px solid #2F7FB5}.inicio .icol:nth-child(2){border-top:6px solid #C2507A}.inicio .icol:nth-child(3){border-top:6px solid #D0603F}
+.inicio .iacc{background:transparent;border:0;box-shadow:none;margin:22px 0 0;padding:0;position:static}
+.inicio .iacc .btn.big{min-width:260px;font-size:17px;min-height:52px}
+.opc{min-height:96px}.opc svg{width:34px;height:34px}
+/* Recetas: filas amplias a dos columnas, con la banda de color del tipo de plato */
+#app[data-tab="recetas"]{column-gap:20px}
+#app[data-tab="recetas"]>.card.rc:not(.abierta){border-left:0;border-radius:16px;padding:14px 16px;margin-bottom:12px;border-top:5px solid var(--pc);background:var(--surface)}
+#app[data-tab="recetas"]>.card.rc:not(.abierta) .pico{width:56px;height:56px;border-radius:16px}
+#app[data-tab="recetas"]>.card.rc:not(.abierta) .pico svg{width:30px;height:30px}
+#app[data-tab="recetas"]>.card.rc:not(.abierta) .tit{font-size:19px}
+h3.secc.grp-t{font-size:30px;margin-top:26px}
+#app[data-tab="menu"]>.card,#app[data-tab="guia"]>.card{border-left:0;border-radius:16px}
+}
 </style>
 </head>
 <body>
