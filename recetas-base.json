@@ -13553,5 +13553,60 @@
     ],
     "steps": "Disuelve la maicena en un vaso con un poco de leche fría, removiendo hasta que no queden grumos\nCalienta el resto de la leche en un cazo a fuego medio con el chocolate en trozos y el azúcar, removiendo hasta que se derrita\nAñade la maicena disuelta y remueve sin parar 3-5 min a fuego suave, hasta que espese y hierva suavemente\nSirve bien caliente, en taza pequeña\nConsejo: no dejes de remover y baja el fuego si sube mucho; se pega fácilmente al fondo",
     "nota": "Si lo quieres más espeso, añade otra cucharada de maicena; si prefieres menos dulce, reduce el azúcar o quítalo."
+  },
+  {
+    "id": "it-tiramisu-clasico",
+    "name": "Tiramisú clásico",
+    "corto": "Tiramisú",
+    "servings": 8,
+    "categories": [
+      "Postre y masas",
+      "Casa",
+      "Sin cocinar"
+    ],
+    "source": {
+      "name": "Receta de Una italiana en la cocina (Sara Rollo), adaptada",
+      "url": "https://unaitalianaenlacocina.es/tiramisu-clasico/"
+    },
+    "ingredients": [
+      {
+        "name": "Café",
+        "qty": "250",
+        "unit": "ml",
+        "price": ""
+      },
+      {
+        "name": "Huevos",
+        "qty": "3",
+        "unit": "ud",
+        "price": ""
+      },
+      {
+        "name": "Azúcar",
+        "qty": "100",
+        "unit": "g",
+        "price": ""
+      },
+      {
+        "name": "Mascarpone",
+        "qty": "500",
+        "unit": "g",
+        "price": ""
+      },
+      {
+        "name": "Bizcochos de soletilla",
+        "qty": "200",
+        "unit": "g",
+        "price": ""
+      },
+      {
+        "name": "Cacao",
+        "qty": "15",
+        "unit": "g",
+        "price": ""
+      }
+    ],
+    "steps": "Prepara el café y déjalo enfriar del todo\nSepara las yemas de las claras en dos boles\nBate las yemas con el azúcar unos 5 minutos hasta que estén espumosas y claras\nAñade la mitad del mascarpone y bate; echa el resto con una espátula, con movimientos suaves de abajo arriba\nMonta las claras a punto de nieve firme y mézclalas con la crema poco a poco, con movimientos envolventes\nMoja los bizcochos en el café, uno a uno y por las dos caras, sin dejarlos en remojo\nCubre el fondo de una fuente con bizcochos, extiende una capa de crema y repite con otra de bizcochos y otra de crema\nEspolvorea cacao por encima, tapa con film y deja en la nevera al menos 2 horas (mejor de un día para otro)\nVuelve a espolvorear cacao justo antes de servir",
+    "nota": "Lleva huevo crudo: usa huevos muy frescos o huevo pasteurizado, y no lo hagas para niños pequeños ni embarazadas sin esa precaución. Necesita nevera; aguanta 48 horas en frío. Para vasitos individuales empieza por la crema. Si no quieres café, no hay sustituto fiel: prueba con leche y cacao."
   }
 ]
