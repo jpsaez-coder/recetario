@@ -458,9 +458,8 @@ input,select,textarea{background:#fff}
 .busc input{box-shadow:0 8px 20px -10px rgba(72,36,19,.4);border-color:transparent}
 h3.grp-t{font-size:24px}
 h3.grp-t::after{content:"";flex:1;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--pc),transparent)}
-header.top.banda{background:linear-gradient(120deg,#5A2C17,#482413 55%,#7A3A1C)}
 @media (max-width:1099px){
-header.top.banda{border-radius:0 0 22px 22px;box-shadow:0 10px 24px -12px rgba(72,36,19,.6)}
+header.top.banda{background:linear-gradient(120deg,#5A2C17,#482413 55%,#7A3A1C);border-radius:0 0 22px 22px;box-shadow:0 10px 24px -12px rgba(72,36,19,.6)}
 nav.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:22px;background:rgba(72,36,19,.96);box-shadow:0 14px 30px -8px rgba(40,20,10,.7)}
 nav.tabs button[aria-selected="true"]{background:rgba(234,202,91,.2);border-radius:16px}
 .inicio .iacc{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
@@ -469,6 +468,11 @@ nav.tabs button[aria-selected="true"]{background:rgba(234,202,91,.2);border-radi
 @keyframes aparece{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #app>*:not(header){animation:aparece .35s ease both}
 #app>*:nth-child(3){animation-delay:.04s}#app>*:nth-child(4){animation-delay:.08s}#app>*:nth-child(5){animation-delay:.12s}
+}
+@media (min-width:1100px){
+#app[data-tab="recetas"]>.card.rc:not(.abierta){border:0;border-top:5px solid var(--pc);border-radius:20px;box-shadow:0 1px 2px rgba(72,36,19,.06),0 12px 30px -12px rgba(72,36,19,.22)}
+.inicio .icol{border:0;border-top:6px solid #2F7FB5;box-shadow:0 12px 30px -12px rgba(72,36,19,.2);border-radius:20px}
+.inicio .icol:nth-child(2){border-top-color:#C2507A}.inicio .icol:nth-child(3){border-top-color:#D0603F}
 }
 </style>
 </head>
