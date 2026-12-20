@@ -376,6 +376,10 @@ caso("Inicio tiene vegetarianos, alergias y dónde",[/Vegetarianos/.test(ini),/A
 caso("Menú ya no repite los controles",[/data-act="salida"/.test(men),/data-act="algChk"/.test(men),/data-act="veg"/.test(men)],[false,false,false]);
 caso("Menú resume lo elegido",(men.match(/class="resumen"><span>([^<]*)/)||[])[1],"Ruta · 2 días · 1 vegetariano · sin gluten");
 T.S.salida="finde";T.S.dias=1;T.S.veg=0;T.S.alergias=[];T.S.menu=[]}
+// Menú y Compra son pestañas aparte
+{T.S.menu=[T.all()[0].id];const pl=T.vMenu("plan"),co=T.vMenu("compra");
+caso("Menú no lleva la lista de la compra y Compra sí",[/Lista de la compra<\/h2>/.test(pl),/Lista de la compra<\/h2>/.test(co),/Presupuesto/.test(co)],[false,true,true]);
+T.S.menu=[]}
 // selector «¿Cuándo la coméis?» al añadir una receta
 {T.S.dias=2;T.S.plan={};const id=T.all()[0].id,h=T.vPick(id);
 caso("selector: 2 días × 4 comidas",(h.match(/data-act="pickSlot"/g)||[]).length,8);
