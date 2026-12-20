@@ -79,6 +79,7 @@ td{padding:6px 0;border-bottom:1px dashed var(--line);vertical-align:top}
 .track b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);transform:translateX(-1px)}
 .bar small{color:var(--mute)}
 .chk{list-style:none;padding:0;margin:6px 0}.chk li{margin:3px 0}
+.alerta-precios{display:flex;flex-direction:column;gap:2px;margin:6px 0 12px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--ochre);background:var(--ochre-bg);color:var(--ink);font-size:15px;line-height:1.35}.alerta-precios b{font-size:16px}
 .msg.warn,.fl .warn{color:var(--ink);font-weight:600}
 .fsel{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:6px;margin-bottom:10px}
 .dd{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:4px 20px 4px 8px}
@@ -1915,6 +1916,7 @@ function vCompra(items,rs,n){
   const b=S.bought||{},vivos=items.filter(i=>!i.have),hechos=vivos.filter(i=>b[i.key]).length,vista=U.vistaCompra==="rec"?"rec":"sec";
   const grupos=[...SECC.map(([s])=>s),"Otros"].map(s=>[s,items.filter(i=>seccion(i.name)===s)]).filter(([,xs])=>xs.length);
   return `<div class="card"><h2>Lista de la compra</h2>
+  <div class="alerta-precios" role="note"><b>⚠︎ Precios aproximados</b><span>${cadena()?`Son de ${esc(cadena())} (${esc(PRECIOS.fecha)}) y pueden haber cambiado; lo que no está en su catálogo es una estimación.`:"Son estimaciones, no precios de tienda."} Confirma con el ticket.</span></div>
   ${fl(`${hechos} de ${vivos.length} en el carro`,"com","Toca ⋯ en una fila para ver lo que necesitas, lo que sobra y el producto, o para marcar «Lo tengo» o cambiar el formato si tu súper lo vende distinto. «Por receta» muestra lo que lleva cada una; para ver envases y precios, usa «Por sección».")}
   <div class="chips wr" style="margin-bottom:6px"><button class="chip" aria-pressed="${vista==="sec"}" data-act="vistaCompra" data-k="sec">Por sección</button><button class="chip" aria-pressed="${vista==="rec"}" data-act="vistaCompra" data-k="rec">Por receta</button></div>
   <div class="row"><button class="btn sm" data-act="waShare">Enviar por WhatsApp</button>${hechos?`<button class="btn ghost sm" data-act="boughtClear">Desmarcar todo</button>`:""}</div>
