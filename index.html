@@ -438,51 +438,56 @@ h3.secc.grp-t{font-size:30px;margin-top:26px}
 #app[data-tab="menu"]>.card,#app[data-tab="compra"]>.card,#app[data-tab="guia"]>.card{border-left:0;border-radius:16px}
 }
 /* Estilo «Limpio» (elegido por Paula el 20-12-2026): blanco y gris muy claro, una sola letra (Inter) grande y apretada, negro cálido con amarillo de acento, píldoras y mucho aire */
-:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#F6F5F2;--surface:#FFFFFF;--ink:#1E1915;--mute:#7B726B;--line:#ECE9E4;--pine:#1E1915;--pine-ink:#FFFFFF;--campo:#F1EFEB;--sol:#F2C94C;--ochre:#334399;--ochre-bg:#E4E9FA;--danger:#A33A2B;--banda:#F6F5F2;--tabbg:#FFFFFF;--tabink:#7B726B;--tabon:#1E1915;--noche:#1E1915;--f-tit:"Inter",system-ui,sans-serif;color-scheme:light}
-:root .pl-0,:root:not([data-theme="light"]) .pl-0{--pc:#B7860B;--pp:#FFE7A8}:root .pl-1,:root:not([data-theme="light"]) .pl-1{--pc:#2F7FB5;--pp:#CFE6F5}:root .pl-2,:root:not([data-theme="light"]) .pl-2{--pc:#2E8B57;--pp:#CDEBD3}:root .pl-3,:root:not([data-theme="light"]) .pl-3{--pc:#C2507A;--pp:#FAD4E1}:root .pl-4,:root:not([data-theme="light"]) .pl-4{--pc:#D0603F;--pp:#FFD6C9}:root .pl-5,:root:not([data-theme="light"]) .pl-5{--pc:#6E8B1E;--pp:#E6F2BF}
+:root{--bg:#F6F5F2;--surface:#FFFFFF;--ink:#1E1915;--mute:#7B726B;--line:#ECE9E4;--pine:#1E1915;--pine-ink:#FFFFFF;--campo:#F1EFEB;--sol:#F2C94C;--ochre:#334399;--ochre-bg:#E4E9FA;--danger:#A33A2B;--banda:#F6F5F2;--tabbg:#FFFFFF;--tabink:#7B726B;--tabon:#1E1915;--noche:#1E1915;--f-tit:"Inter",system-ui,sans-serif;--glass:rgba(246,245,242,.92);--glass2:rgba(255,255,255,.94);--on-ink:#FFFFFF;--osc:#1E1915;color-scheme:light}
+:root .pl-0{--pc:#B7860B;--pp:#FFE7A8}:root .pl-1{--pc:#2F7FB5;--pp:#CFE6F5}:root .pl-2{--pc:#2E8B57;--pp:#CDEBD3}:root .pl-3{--pc:#C2507A;--pp:#FAD4E1}:root .pl-4{--pc:#D0603F;--pp:#FFD6C9}:root .pl-5{--pc:#6E8B1E;--pp:#E6F2BF}
+/* Limpio en oscuro: sigue el modo del móvil */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141210;--surface:#1F1C19;--ink:#F2EEE8;--mute:#A79E95;--line:#2F2A26;--pine:#F2EEE8;--pine-ink:#141210;--campo:#2A2622;--sol:#F2C94C;--ochre:#A9B5F5;--ochre-bg:#272C47;--danger:#EE8C7B;--banda:#141210;--tabbg:#1F1C19;--tabink:#A79E95;--tabon:#F2EEE8;--noche:#1E1915;--glass:rgba(20,18,16,.9);--glass2:rgba(31,28,25,.94);--on-ink:#141210;color-scheme:dark}:root:not([data-theme="light"]) .pl-0{--pc:#E0B23A;--pp:#4A3B14}:root:not([data-theme="light"]) .pl-1{--pc:#6FB2E0;--pp:#1B3346}:root:not([data-theme="light"]) .pl-2{--pc:#5FC08A;--pp:#173A27}:root:not([data-theme="light"]) .pl-3{--pc:#E58BAE;--pp:#45202F}:root:not([data-theme="light"]) .pl-4{--pc:#EE8B6C;--pp:#47241A}:root:not([data-theme="light"]) .pl-5{--pc:#A9C65A;--pp:#2F3A14}}
+:root[data-theme="dark"]{--bg:#141210;--surface:#1F1C19;--ink:#F2EEE8;--mute:#A79E95;--line:#2F2A26;--pine:#F2EEE8;--pine-ink:#141210;--campo:#2A2622;--sol:#F2C94C;--ochre:#A9B5F5;--ochre-bg:#272C47;--danger:#EE8C7B;--banda:#141210;--tabbg:#1F1C19;--tabink:#A79E95;--tabon:#F2EEE8;--noche:#1E1915;--glass:rgba(20,18,16,.9);--glass2:rgba(31,28,25,.94);--on-ink:#141210;color-scheme:dark}:root[data-theme="dark"] .pl-0{--pc:#E0B23A;--pp:#4A3B14}:root[data-theme="dark"] .pl-1{--pc:#6FB2E0;--pp:#1B3346}:root[data-theme="dark"] .pl-2{--pc:#5FC08A;--pp:#173A27}:root[data-theme="dark"] .pl-3{--pc:#E58BAE;--pp:#45202F}:root[data-theme="dark"] .pl-4{--pc:#EE8B6C;--pp:#47241A}:root[data-theme="dark"] .pl-5{--pc:#A9C65A;--pp:#2F3A14}
 body{background:var(--bg);color:var(--ink)}
 h1,h2,h3,.card h2,h3.secc,h3.grp-t{font-family:"Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;text-transform:none}
-.card,.card.rc{background:#fff;border:0;border-left:0;border-radius:24px;box-shadow:0 1px 2px rgba(30,25,21,.04)}
+.card,.card.rc{background:var(--surface);border:0;border-left:0;border-radius:24px;box-shadow:0 1px 2px rgba(30,25,21,.04)}
 .card h2{font-size:20px}
 .isec{font:700 12px/1 "Inter";letter-spacing:.08em;color:var(--mute)}
-.pn{background:var(--sol);color:var(--ink)}
+.pn{background:var(--sol);color:var(--osc)}
 .inicio>h2{font-size:30px;letter-spacing:-.03em}
 .opc{background:var(--campo);border-radius:18px;border:0}.opc svg{color:var(--ink)}
-.opc[aria-pressed="true"]{background:var(--ink);color:#fff}.opc[aria-pressed="true"] svg{color:var(--sol)}
-.chip{background:var(--campo);border:0;border-radius:999px}.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
-.btn{background:var(--ink);color:#fff;border-radius:999px;font-weight:700}
-.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.people,.ppl{border:0;background:var(--campo);border-radius:999px}.step{border:0;background:#fff;border-radius:50%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.opc[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}.opc[aria-pressed="true"] svg{color:var(--sol)}
+.chip{background:var(--campo);border:0;border-radius:999px}.chip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.btn{background:var(--ink);color:var(--on-ink);border-radius:999px;font-weight:700}
+.btn.alt{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.people,.ppl{border:0;background:var(--campo);border-radius:999px}.step{border:0;background:var(--surface);color:var(--ink);border-radius:50%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 input,select,textarea{background:var(--campo);border:0;border-radius:14px}
-.busc{background:var(--bg)}.busc input{border:0;background-color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.15);border-radius:18px}
+.busc{background:var(--bg)}.busc input{border:0;background-color:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.15);border-radius:18px}
 .pico,.rc .pico{border-radius:50%;background:var(--pp)}
 .rc .tit{font:600 17px/1.25 "Inter"}
-.mas{background:var(--campo);color:var(--ink);box-shadow:none}.mas.on{background:var(--sol);color:var(--ink)}
+.mas{background:var(--campo);color:var(--ink);box-shadow:none}.mas.on{background:var(--sol);color:var(--osc)}
 h3.grp-t{font-size:28px;letter-spacing:-.03em;margin-top:28px;color:var(--ink)}
 h3.grp-t::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--pc);flex:none}
 h3.grp-t::after{display:none}
 @media (max-width:1099px){
-header.top.banda{background:rgba(246,245,242,.92);backdrop-filter:blur(10px)}
+header.top.banda{background:var(--glass);backdrop-filter:blur(10px)}
 header.top.banda h1{color:var(--ink);font:800 22px "Inter";letter-spacing:-.02em;text-transform:none}
 header.top.banda h1 b{color:inherit}
-header.top.banda .ppl{background:#fff;color:var(--ink)}
+header.top.banda .ppl{background:var(--surface);color:var(--ink)}
 #app header.top.banda::after{display:none!important}
-nav.tabs{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+nav.tabs{background:var(--glass2);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 nav.tabs button{color:var(--mute);font:600 13px "Inter";text-transform:none}
 nav.tabs button[aria-selected="true"]{color:var(--ink);background:var(--campo);border-radius:999px}
-.inicio .iacc{background:#fff;border-top:1px solid var(--line);box-shadow:none}
+.inicio .iacc{background:var(--surface);border-top:1px solid var(--line);box-shadow:none}
 }
 @media (min-width:1100px){
-nav.tabs{background:#fff;border-right:1px solid var(--line)}
+nav.tabs{background:var(--surface);border-right:1px solid var(--line)}
 nav.tabs::before{content:"Recetario";color:var(--ink);font:800 24px/34px "Inter";letter-spacing:-.02em;padding-left:46px}
 nav.tabs::after{content:"";position:absolute;top:30px;left:26px;width:34px;height:34px;background:url("icons/logo.png") center/contain no-repeat}
 nav.tabs button{color:var(--mute);font:600 15px "Inter";text-transform:none}
-nav.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-radius:999px}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--on-ink);border-radius:999px}
 header.top.banda::before{font:800 56px/1 "Inter";letter-spacing:-.04em;text-transform:none;color:var(--ink)}
-header.top.banda .ppl{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+header.top.banda .ppl{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .inicio .icol{border:0;border-radius:24px;box-shadow:0 1px 2px rgba(30,25,21,.04)}
 #app[data-tab="recetas"]>.card.rc:not(.abierta){border:0;border-radius:20px}
 }
+.tdia>summary{font-size:14px;color:var(--mute)}.tdia .cambiar{color:var(--mute);text-decoration:underline;margin-left:4px;font-weight:400}
+.dias-fila{justify-content:flex-start;gap:14px;align-items:center}.dias-fila .people{padding:3px;gap:4px;width:auto;flex:none}.dias-fila .step{width:32px;height:32px;font-size:18px}.dias-fila .people b{min-width:24px;font-size:16px}
 </style>
 </head>
 <body>
@@ -1547,12 +1552,12 @@ function comidasVacias(d){
 }
 function tiposDia(d){
   const g=SALIDAS[S.salida]?S.salida:"finde",t=S.tipos||{},ov=MOMS.filter(m=>TIPOS_SLOT[t[d+"|"+m]]);
-  const res=ov.length?ov.map(m=>`${m.toLowerCase()}: ${TIPOS_SLOT[t[d+"|"+m]][0].toLowerCase()}`).join(" · "):`todas como el resto (${SALIDAS[g].n.toLowerCase()})`;
-  return `<details class="plg3 tdia" data-k="td${d}"${U.det&&U.det["td"+d]?" open":""}><summary>Dónde coméis · ${esc(res)}</summary>${MOMS.map(m=>`<div class="row" style="justify-content:space-between"><span>${m}</span><select data-act="tipoSlot" data-k="${d}|${m}" aria-label="Tipo de ${m} del día ${d}" style="width:auto"><option value="">Como el resto (${esc(SALIDAS[g].n)})</option>${Object.entries(TIPOS_SLOT).map(([k,v])=>`<option value="${k}"${t[d+"|"+m]===k?" selected":""}>${esc(v[0])}</option>`).join("")}</select></div>`).join("")}</details>`;
+  const res=ov.length?ov.map(m=>`${m.toLowerCase()}: ${TIPOS_SLOT[t[d+"|"+m]][0].toLowerCase()}`).join(" · "):`todas de ${SALIDAS[g].n.toLowerCase()}`;
+  return `<details class="plg3 tdia" data-k="td${d}"${U.det&&U.det["td"+d]?" open":""}><summary>Tipo de comida · ${esc(res)} <span class="cambiar">Cambiar</span></summary>${MOMS.map(m=>`<div class="row" style="justify-content:space-between"><span>${m}</span><select data-act="tipoSlot" data-k="${d}|${m}" aria-label="Tipo de ${m} del día ${d}" style="width:auto"><option value="">Igual que la salida (${esc(SALIDAS[g].n)})</option>${Object.entries(TIPOS_SLOT).map(([k,v])=>`<option value="${k}"${t[d+"|"+m]===k?" selected":""}>${esc(v[0])}</option>`).join("")}</select></div>`).join("")}</details>`;
 }
 function vDias(){
   const D=S.dias||1,al=S.alergias||[];
-  let h=`<div class="card"><div class="fl h"><h2>Menú por días</h2>${inf("dia","Elige en Recetas las del menú y repártelas por días; las que no pongas en ningún día cuentan una vez. Cada día compara lo que come una ración de adulto con lo que pide su actividad (toca la barra para ver hidratos y proteína). Toca una receta del día para ajustarla solo a este menú. En la marcha de más de 1 h: 30-60 g de hidratos por hora y persona, por ejemplo un plátano o una barrita cada hora.")}</div><div class="row"><span>Días</span><div class="people"><button class="step" data-act="dias" data-d="-1" aria-label="Menos días">−</button><b>${D}</b><button class="step" data-act="dias" data-d="1" aria-label="Más días">+</button></div></div>`;
+  let h=`<div class="card"><div class="fl h"><h2>Menú por días</h2>${inf("dia","Elige en Recetas las del menú y repártelas por días; las que no pongas en ningún día cuentan una vez. Cada día compara lo que come una ración de adulto con lo que pide su actividad (toca la barra para ver hidratos y proteína). Toca una receta del día para ajustarla solo a este menú. En la marcha de más de 1 h: 30-60 g de hidratos por hora y persona, por ejemplo un plátano o una barrita cada hora.")}</div><div class="row dias-fila"><span>Días</span><div class="people"><button class="step" data-act="dias" data-d="-1" aria-label="Menos días">−</button><b>${D}</b><button class="step" data-act="dias" data-d="1" aria-label="Más días">+</button></div></div>`;
   const sel=(S.menu||[]).map(getM).filter(Boolean),asig=new Set(Object.values(S.plan||{}).flat());
   /* arriba solo lo que aún no tiene día: lo demás ya se ve en su día y no se repite */
   const sinDia=sel.filter(r=>!asig.has(r.id));
