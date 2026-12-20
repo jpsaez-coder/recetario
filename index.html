@@ -493,6 +493,16 @@ header.top.banda .ppl{background:var(--surface);color:var(--ink);box-shadow:0 1p
 .ifila.dos{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.ifila.dos>div{flex:none}.ifila.dos>div+div{margin-left:auto}.ifila.dos label{display:block;font-weight:600;margin-bottom:8px}
 .foto-big.corta{height:150px;max-height:150px;cursor:pointer}.card.rc.confoto .rtit{padding-left:2px}
 .interr{width:58px;height:34px;border-radius:999px;border:0;padding:3px;background:var(--line);display:inline-flex;align-items:center;cursor:pointer;transition:background .2s;margin-top:9px}.interr span{width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.interr[aria-checked="true"]{background:#34A853}.interr[aria-checked="true"] span{transform:translateX(24px)}
+[hidden]{display:none!important}#app[data-tab="guia"]>@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gtile.ancha{background:#2C2621}}:root[data-theme="dark"] .gtile.ancha{background:#2C2621}
+.gvolver{grid-column:1/-1;justify-self:start}
+.gpanel{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gtile{border:0;border-radius:22px;padding:16px;min-height:132px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;cursor:pointer;color:var(--osc);font-family:"Inter",system-ui,sans-serif;position:relative}
+.gtile svg{width:30px;height:30px;flex:none;margin-bottom:auto;padding-bottom:10px;box-sizing:content-box}
+.gtile b{font:800 19px/1.15 "Inter";letter-spacing:-.02em}.gtile small{font:500 13px/1.3 "Inter";opacity:.75}
+.gtile.ancha{grid-column:1/-1;min-height:150px;background:var(--osc);color:#fff}.gtile.ancha svg{color:var(--sol)}.gtile.ancha b{font-size:26px}
+.g-1{background:#FFE7A8}.g-2{background:#CFE6F5}.g-3{background:#CDEBD3}.g-4{background:#FAD4E1}.g-5{background:#FFD6C9}.g-0:not(.ancha){background:#E6F2BF}
+.gvolver{border:0;background:var(--campo);color:var(--ink);font:700 15px "Inter";border-radius:999px;padding:9px 16px;margin-bottom:12px;cursor:pointer}
+@media (min-width:1100px){.gpanel{grid-template-columns:repeat(3,1fr);gap:16px}.gtile{min-height:170px;padding:22px}.gtile svg{width:36px;height:36px}.gtile.ancha{grid-column:span 2;min-height:170px}#app[data-tab="guia"]:has(.gpanel){display:block}}
 .dias-fila{justify-content:flex-start;gap:14px;align-items:center}.dias-fila .people{padding:3px;gap:4px;width:auto;flex:none}.dias-fila .step{width:32px;height:32px;font-size:18px}.dias-fila .people b{min-width:24px;font-size:16px}
 </style>
 </head>
@@ -851,7 +861,7 @@ function vCuatro(){
     ["Grasas","aceite, aceitunas, cacahuetes, almendras, chocolate negro, crema de cacahuete","aguacate, frutos secos exóticos (pistacho, anacardo)"]];
   const P4=[["Pan duro","picatostes para las cremas o torrijas"],["Lata empezada","a la cena del mismo día (en tortilla); nunca abierta para mañana"],["Cereales rotos","a un bote seco: empanado crujiente"],["Mallas de cebolla, zanahoria y pimiento","enteras, a la sombra; picar justo antes"]];
   const step=(n,t,sub,body,open)=>`<details class="step4" data-k="p${n}"${(U.det&&("p"+n) in U.det?U.det["p"+n]:open)?" open":""}><summary><span class="num">${n}</span><span><b>${t}</b><small>${sub}</small></span></summary><div class="step4-b">${body}</div></details>`;
-  return `<div class="card"><h2>Menú equilibrado en 4 pasos</h2>
+  return `<div class="card" data-gk="menu"><h2>Menú equilibrado en 4 pasos</h2>
   ${step(1,"Según la actividad","Qué aguanta sin estropearse",`<div class="tiles">${Object.values(SALIDAS).map(v=>`<div class="tile"><b>${esc(v.n)}</b><small>${esc(v.txt)}</small></div>`).join("")}</div><p class="msg">En Menú eliges la salida y te avisa de lo que necesita frío.</p>`)}
   ${step(2,"Plantilla del día","Cada comida, su reparto",`${legend}
     <div class="tpl"><span class="tpl-l">Desayuno</span><span class="msg" style="margin:0">hidrato complejo (avena o pan) + leche sin lactosa + fruta</span></div>
@@ -909,11 +919,27 @@ function vBasicos(){
   return `<details class="card plg" data-k="bas"${U.det&&U.det.bas?" open":""}><summary>${ic(done===all.length?"hecho":"cesta","ic-s")}<h2>Checklist de intendencia</h2><small class="sumx">${done} de ${all.length}</small></summary><p class="msg">${done} de ${all.length} en la caja. Lo que marques de sal, aceite, azúcar, especias, ajos y cebollas no sale en la compra.${done?` <button class="btn ghost sm" data-act="bclear">Empezar de cero</button>`:""}</p>
   ${BASICOS.map(([g,xs])=>`<label class="f">${esc(g)}</label>${xs.map(b=>`<label class="chkb bas"><input type="checkbox" data-act="bchk" data-k="${esc(b)}" ${S.check&&S.check[b]?"checked":""}><span>${esc(b)}</span></label>`).join("")}`).join("")}</details>`;
 }
+/* Guía en forma de panel: tarjetas grandes; al tocar una se ve solo ese apartado */
+const GIC={menu:'<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+ cant:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.5-4.5 3.5-4.5S21 17.5 21 20"/>',
+ tiempos:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',
+ temp:'<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19 13 11"/>',
+ med:'<path d="M7 3c2 0 3 2 3 4s-1 3-3 3-3-1-3-3 1-4 3-4zM7 10v11M15 3v6a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M17 11v10"/>',
+ fue:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+ cfu:'<path d="M12 15c-2.5 0-4-1.6-4-3.8 0-2.6 2.4-3.6 4-7.2 1.6 3.6 4 4.6 4 7.2 0 2.2-1.5 3.8-4 3.8z"/><path d="M4 21l16-4M4 17l16 4"/>',
+ intro:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/>'};
+const GUIAS=()=>[["menu","Menú equilibrado","4 pasos para un menú sano y barato","ancha"],["cant","Cantidades","Para "+grupoTxt()],["tiempos","Tiempos de cocción","Pasta, arroz, legumbre…"],["temp","Temporada","Frutas y verduras del mes"],["med","Medidas","Cucharas, vasos y tazas"],["fue","Normas del fuego","Comunidad de Madrid"],["cfu","Cocinar al fuego","Brasas y estructuras"],["intro","Cómo usar la app","Paso a paso"]];
 function vGuia(){
+  if(!U.guia)return `<div class="gpanel">${GUIAS().map(([k,t,sub,anc],i)=>`<button class="gtile g-${i%6}${anc?" ancha":""}" data-act="${k==="intro"?"intro":"guiaVer"}" data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GIC[k]}</svg><b>${esc(t)}</b><small>${esc(sub)}</small></button>`).join("")}</div>`;
+  const k=U.guia;let h=vGuiaTodo();
+  h=h.replace(/<details class="card plg" data-k="(\w+)"( open)?/g,(m,x)=>x===k?`<details class="card plg" data-k="${x}" open`:`<details class="card plg" data-k="${x}" hidden`);
+  h=h.replace('<div class="card" data-gk="menu">',k==="menu"?'<div class="card" data-gk="menu">':'<div class="card" data-gk="menu" hidden>');
+  return `<button class="gvolver" data-act="guiaVer" data-k="">‹ Guía</button>`+h;
+}
+function vGuiaTodo(){
   const n=RAC();
   const prop=PROP.map(([a,g])=>[a,fmtQ(g*n/8,"g")]).concat([["Lechuga",Math.ceil(n/4)+" ud"],["Pan (por día)",fmtQ(n,"barra")+" (≈250 g)"],["Leche (por día)",fmtQ(400*n,"ml")+" · "+fmtQ(0.4*n,"brik")]]);
-  return `<div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn alt sm" data-act="intro">Cómo usar esta app</button></div>
-  ${vCuatro()}
+  return `${vCuatro()}
   <details class="card plg" data-k="cant"${U.det&&U.det.cant?" open":""}><summary><h2>Cantidades para ${grupoTxt()}</h2></summary><p class="msg">Proporciones de la guía de intendencia (calculadas desde 8 personas). Cambia el grupo arriba: desde los 12 años, ración entera; hasta los 11, el 70 % de una ración.</p>${tbl(prop)}</details>
   <details class="card plg" data-k="tiempos"${U.det&&U.det.tiempos?" open":""}><summary><h2>Tiempos de cocción</h2></summary><label class="f">¿Dónde cocinas?</label>${heatPick()}${heatNote()}
   ${tbl(COCC.map(([n,t,k])=>[n,cTime(t,k)])).replaceAll('class="q"','class="q w"')}
@@ -2088,9 +2114,10 @@ document.addEventListener("click",async e=>{
   else if(a==="neveraSet"){S.nevera=b.dataset.v==="1";persist()}
   else if(a==="nevera"){S.nevera=!S.nevera;persist()}
   else if(a==="row"){U.row=U.row===b.dataset.k?"":b.dataset.k}
-  else if(a==="verFuego"){U.tab="guia";U.det=U.det||{};U.det.fue=true;render();document.querySelector('details[data-k=fue]')?.scrollIntoView({block:"start"});return}
+  else if(a==="guiaVer"){U.guia=b.dataset.k||"";render();scrollTo(0,0);return}
+  else if(a==="verFuego"){U.guia="fue";U.tab="guia";U.det=U.det||{};U.det.fue=true;render();document.querySelector('details[data-k=fue]')?.scrollIntoView({block:"start"});return}
   else if(a==="verRecetasFuego"){U.tab="recetas";U.f={donde:"Fuego"};U.q="";window.scrollTo(0,0)}
-  else if(a==="verTiempos"){U.tab="guia";U.det=U.det||{};U.det.tiempos=true;render();document.querySelector('details[data-k=tiempos]')?.scrollIntoView({block:"start"});return}
+  else if(a==="verTiempos"){U.guia="tiempos";U.tab="guia";U.det=U.det||{};U.det.tiempos=true;render();document.querySelector('details[data-k=tiempos]')?.scrollIntoView({block:"start"});return}
   else if(a==="packEdit")U.packEdit=U.packEdit===b.dataset.k?"":b.dataset.k;
   else if(a==="packSave"){const size=num($("#pkSize")?.value),pr=$("#pkPrice")?.value.trim();
     if(size>0){S.packs=S.packs||{};S.packs[b.dataset.k]={size,price:pr?num(pr):null};persist()}U.packEdit=""}
