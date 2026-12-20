@@ -46,6 +46,7 @@ button{cursor:pointer}
 .btn.sm{padding:6px 10px;font-size:14px}
 .btn.danger{color:var(--danger)}
 .btn:disabled{opacity:.55;cursor:default}
+.paracu{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 10px;font-size:15px}.paracu b{min-width:28px;text-align:center;font-size:20px}.paracu .step{width:40px;height:40px;font-size:22px}.paracu .linkb{font-size:14px;margin-left:auto}
 .step{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:18px;line-height:1;padding:0}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
@@ -805,6 +806,8 @@ const HEADS=()=>Math.max(1,(S.people||0)+(S.kids||0)); // nunca 0: se divide ent
 const RAC=()=>Math.round((S.people+KID*(S.kids||0))*10)/10;
 const grupoTxt=()=>S.kids?`${S.people} mayores + ${S.kids} niños`:`${S.people} pers.`;
 const factor=(r,n)=>n/Math.max(1,r.servings);
+/* receta abierta suelta: se puede ajustar a otro nº de personas sin tocar el grupo ni el menú (solo mientras la app está abierta) */
+const RP=r=>{const v=U.rp&&U.rp[r.id];return v>0?v:RAC()};
 
 const GUIA_TXT=" Guía de raciones para 8 personas: arroz 480 g, pasta 640 g, legumbres secas 640 g, patatas 3,2 kg, carne deshuesada 800 g, carne con hueso 1,6 kg, embutido 800 g, pescado 800 g, queso 240 g, fruta 1,6 kg; pan 250 g y leche 400 ml por persona y día. Estilo de cocina de campamento: una olla o sartén, brasas, sin horno si es posible, ingredientes baratos y fáciles de transportar.";
 const PROP=[["Arroz",480],["Pasta",640],["Cuscús, sémola o porridge",480],["Legumbres secas",640],["Patatas",3200],["Carne deshuesada",800],["Carne con hueso",1600],["Embutidos",800],["Pescado",800],["Zanahorias",2000],["Coliflor",1600],["Judías verdes",2000],["Guisantes",2400],["Tomates",2000],["Fruta fresca",1600],["Frutos secos",640],["Compota de fruta",480],["Mermelada",800],["Queso",240]];
@@ -1103,6 +1106,10 @@ function vPick(id){
   const dias=[];for(let d=1;d<=D;d++)dias.push(`<div class="pk-d"><b>Día ${d}</b><div class="chips wr">${MOMS.map(m=>`<button class="chip${sug(m)?" sug":""}" aria-pressed="${(pl[d+"|"+m]||[]).includes(id)}" data-act="pickSlot" data-k="${d}|${m}">${m}</button>`).join("")}</div></div>`);
   return `<div class="sheet" role="dialog" aria-label="¿Cuándo la coméis?"><p class="pk-t"><b>${esc(corto(r))}</b> está en el menú</p><p class="msg" style="margin:2px 0 8px">¿Cuándo la coméis? Puedes marcar varias. Con borde, lo que suele ir con este plato.</p>${dias.join("")}<div class="row" style="margin-top:8px;justify-content:space-between"><button class="linkb" data-act="pickQuita">Quitar del menú</button><span class="row" style="gap:6px"><button class="btn alt sm" data-act="verMenu">Ver menú</button><button class="btn sm" data-act="pickOk">Listo</button></span></div></div>`;
 }
+function vParaCuantos(r,np){
+  const g=RAC(),otro=Math.abs(np-g)>0.05,t=x=>String(Math.round(x*10)/10).replace(".",",");
+  return `<div class="paracu"><span>Para</span><button class="step" data-act="rp" data-id="${esc(r.id)}" data-d="-1" aria-label="Una persona menos">−</button><b>${t(np)}</b><button class="step" data-act="rp" data-id="${esc(r.id)}" data-d="1" aria-label="Una persona más">+</button><span>${np===1?"persona":"personas"}</span>${otro?`<button class="linkb" data-act="rp" data-id="${esc(r.id)}" data-d="0">Como el grupo (${t(g)})</button>`:""}</div>`;
+}
 function vList(){
   U.f=U.f||{};
   const al=S.alergias||[];
@@ -1124,11 +1131,11 @@ function vList(){
   let prev="";
   h+=orden.map(r=>{
     const grupo=ord==="plato"&&platoDe(r)!==prev?(prev=platoDe(r),`<h3 class="secc grp-t pl-${Math.max(0,PL.indexOf(prev))}">${esc(prev)}</h3>`):"";
-    const open=U.open===r.id,f=factor(r,RAC()),inMenu=planEntries().filter(e=>e.id===r.id);
+    const open=U.open===r.id,np=RP(r),f=open?factor(r,np):factor(r,RAC()),inMenu=planEntries().filter(e=>e.id===r.id);
     let d="";
     /* tres plegables: ingredientes (abierto de entrada), pasos y nutrición y cocina */
     const pl=(k,t,body,abierto)=>`<details class="plg2" data-k="${k}-${esc(r.id)}"${(U.det&&(k+"-"+r.id) in U.det?U.det[k+"-"+r.id]:abierto)?" open":""}><summary>${t}</summary>${body}</details>`;
-    if(open)d=`${pl("g","Ingredientes",`<table>${r.ingredients.map(i=>{const nv=notaVeg(r,i,f),k=kVeg(r,nv);return `<tr><td>${esc(i.name)}${nv?`<br><small class="nveg">${esc(nv)}</small>`:""}</td><td class="q">${num(i.qty)>0?fmtQ(num(i.qty)*f*k,i.unit):"al gusto"}</td><td class="p">${num(i.price)?eur(sPrice(i,f)):""}</td></tr>`}).join("")}</table>${lineaAlt(r,RAC())}`,true)}
+    if(open)d=`${pl("g","Ingredientes",`${vParaCuantos(r,np)}<table>${r.ingredients.map(i=>{const nv=notaVeg(r,i,f),k=kVeg(r,nv);return `<tr><td>${esc(i.name)}${nv?`<br><small class="nveg">${esc(nv)}</small>`:""}</td><td class="q">${num(i.qty)>0?fmtQ(num(i.qty)*f*k,i.unit):"al gusto"}</td><td class="p">${num(i.price)?eur(sPrice(i,f)):""}</td></tr>`}).join("")}</table>${lineaAlt(r,np)}`,true)}
     ${r.fuego?`<p class="msg"><b>Al fuego:</b> ${esc(r.fuego)}</p>`:""}${r.nota?`<p class="msg">${esc(r.nota)}</p>`:""}${r.fuente?`<p class="msg">Fuente: ${esc(r.fuente)}</p>`:""}
     ${r.steps?pl("s","Pasos",`<ol>${r.steps.split("\n").filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`,false):""}
     ${r.aporte?`<p class="msg">Aportada por ${esc(r.aporte.autor||"la comunidad")}${r.aporte.origen?` · ${esc(r.aporte.origen)}`:""}. ¡Gracias!</p>`:""}
@@ -1245,7 +1252,7 @@ function vImprimir(){
 const nombrePDF=act=>("Menú - "+act).replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim();
 /* hoja de una receta para imprimir o guardar en PDF, para el grupo de ahora */
 function vImprimirReceta(r){
-  const n=RAC(),f=factor(r,n),m=macros(r);
+  const n=RP(r),f=factor(r,n),m=macros(r);
   const hoy=new Date().toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
   const cats=r.categories.filter(c=>!["Invierno","Verano"].includes(c));
   return `<header class="pcab"><div><small>RECETARIO</small><h1>${esc(r.name)}</h1></div>
@@ -2091,6 +2098,7 @@ document.addEventListener("click",async e=>{
   const a=b.dataset.act;sync();
   if(a==="intro"){intro(0);return}
   if(a==="inicioGo"){U.f=U.f||{};if(U.f.donde==null)U.f.donde=DONDE[SALIDAS[S.salida]?S.salida:"finde"];U.tab="recetas";render();window.scrollTo&&window.scrollTo(0,0);return}
+  if(a==="rp"){const r=getR(b.dataset.id);if(r){U.rp=U.rp||{};const d=num(b.dataset.d);if(!d)delete U.rp[r.id];else U.rp[r.id]=Math.min(999,Math.max(1,Math.round(RP(r))+d))}render();return}
   if(a==="quitaF"){U.f=U.f||{};U.f[b.dataset.k]="";render();return}
   if(a==="paso"){const el=document.getElementById(b.dataset.k);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(a==="inicioF"){U.f=U.f||{};const k=b.dataset.k,v=b.dataset.v;if(k==="coc"){const l=(U.f.coc||"").split("|").filter(Boolean);U.f.coc=(l.includes(v)?l.filter(x=>x!==v):[...l,v]).join("|")}else U.f[k]=U.f[k]===v?"":v;render();return}
