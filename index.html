@@ -491,6 +491,7 @@ header.top.banda .ppl{background:var(--surface);color:var(--ink);box-shadow:0 1p
 .inicio .icol:first-child>.isec:first-child{margin-top:0}
 @media (max-width:1099px){header.top.banda .marca{display:none}#app[data-tab="inicio"]>header.top.banda{display:none}#app[data-tab="inicio"]{padding-top:14px}header.top.banda{justify-content:flex-end}}
 .ifila.dos{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.ifila.dos>div{flex:none}.ifila.dos>div+div{margin-left:auto}.ifila.dos label{display:block;font-weight:600;margin-bottom:8px}
+.foto-big.corta{height:150px;max-height:150px;cursor:pointer}.card.rc.confoto .rtit{padding-left:2px}
 .dias-fila{justify-content:flex-start;gap:14px;align-items:center}.dias-fila .people{padding:3px;gap:4px;width:auto;flex:none}.dias-fila .step{width:32px;height:32px;font-size:18px}.dias-fila .people b{min-width:24px;font-size:16px}
 </style>
 </head>
@@ -655,7 +656,10 @@ const FOTOS={db:null,
   async tx(modo,fn){const d=await this.open();return new Promise((ok,ko)=>{const t=d.transaction("f",modo),st=t.objectStore("f"),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>ko(t.error)})},
   put(k,b){return this.tx("readwrite",s=>s.put(b,k))},get(k){return this.tx("readonly",s=>s.get(k))},del(k){return this.tx("readwrite",s=>s.delete(k))}};
 const FOTO_URL={};
+/* MUESTRA: fotos de desayunos de Paula (20-12-2026), solo en la rama muestra-fotos */
+const FOTO_MUESTRA=new Set(["chocolate-a-la-taza","mr-crepes-pavo-queso","ej-gachas-avena","c4-huevos-bacon","ej-leche-cacao","ej-tostadas-mermelada","pan-casero-mantequilla-miel","mr-molde-cacahuete","nv-tortitas","ca-tortitas-americanas"]);
 function fotoSrc(r){
+  if(r&&r.foto!=="idb"&&FOTO_MUESTRA.has(r.id))return "fotos/muestra/"+r.id+".webp";
   /* las fotos base se retiraron en la 1.17.0: una copia antigua con "fotos/…" se queda sin foto, no con una rota */
   if(!r||r.foto!=="idb")return null;
   if(FOTO_URL[r.id])return FOTO_URL[r.id];
@@ -1095,7 +1099,7 @@ function vList(){
     const fs=fotoSrc(r);
     const enMenu=(S.menu||[]).includes(r.id);
     /* una fila: tocar el nombre abre la receta; «+» la pone en el menú (✓ si ya está) */
-    return `${grupo}<article class="card rc${open?" abierta":""} pl-${Math.max(0,PL.indexOf(platoDe(r)))}">${fs&&open?`<img class="foto-big" src="${esc(fs)}" alt="" loading="lazy">`:""}<div class="rcab"><button class="rtit" data-act="open" data-id="${r.id}" aria-expanded="${open}">${fs&&!open?`<img class="foto-th" src="${esc(fs)}" alt="" loading="lazy">`:fs?"":pico(Math.max(0,PL.indexOf(platoDe(r))))}<span class="rtx"><h2 class="tit">${esc(r.name)}</h2>${ord==="precio"?`<span class="cost">${eur(costF(r,f)/HEADS())}/pers.</span>`:""}</span></button><button class="mas${enMenu?" on":""}" data-act="${enMenu&&!U.target?"menu":"mas"}" data-id="${r.id}" aria-pressed="${enMenu}" aria-label="${enMenu?"Quitar del menú":"Añadir al menú"}: ${esc(r.name)}" title="${enMenu?"Quitar del menú":"Añadir al menú"}">${ic(enMenu?"ok":"mas")}</button></div>${(()=>{const a=aproxDe(r);return a.length?`<p class="aprox">Precio aproximado: ${esc(a.slice(0,3).join(", ").toLowerCase())}${a.length>3?` y ${a.length-3} más`:""}</p>`:""})()}
+    return `${grupo}<article class="card rc${open?" abierta":""} pl-${Math.max(0,PL.indexOf(platoDe(r)))}">${fs?`<img class="foto-big${open?"":" corta"}" src="${esc(fs)}" alt="" loading="lazy" data-act="open" data-id="${r.id}">`:""}<div class="rcab"><button class="rtit" data-act="open" data-id="${r.id}" aria-expanded="${open}">${fs?"":pico(Math.max(0,PL.indexOf(platoDe(r))))}<span class="rtx"><h2 class="tit">${esc(r.name)}</h2>${ord==="precio"?`<span class="cost">${eur(costF(r,f)/HEADS())}/pers.</span>`:""}</span></button><button class="mas${enMenu?" on":""}" data-act="${enMenu&&!U.target?"menu":"mas"}" data-id="${r.id}" aria-pressed="${enMenu}" aria-label="${enMenu?"Quitar del menú":"Añadir al menú"}: ${esc(r.name)}" title="${enMenu?"Quitar del menú":"Añadir al menú"}">${ic(enMenu?"ok":"mas")}</button></div>${(()=>{const a=aproxDe(r);return a.length?`<p class="aprox">Precio aproximado: ${esc(a.slice(0,3).join(", ").toLowerCase())}${a.length>3?` y ${a.length-3} más`:""}</p>`:""})()}
     ${!r.base&&!open&&aporta()&&!(S.aportadas&&S.aportadas[r.id])?`<button class="aplink" data-act="apAbrir" data-id="${r.id}">Aporta esta receta a la comunidad →</button>`:""}
     ${(()=>{/* las etiquetas sirven para filtrar y buscar, pero no se enseñan; solo el aviso de alérgenos del grupo */
       const h=etiquetas(r).alerg.filter(a=>(S.alergias||[]).includes(a));return h.length?`<div class="meta">${h.map(a=>`<span class="tag alg hit">⚠︎ ${esc(a)}</span>`).join("")}</div>`:""})()}
