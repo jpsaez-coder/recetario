@@ -357,7 +357,7 @@ a.web{background:var(--noche);color:#FFFFFF;border-radius:14px}a.web b{font-fami
 .opc svg{width:28px;height:28px;color:var(--pine)}
 .opc[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}.opc[aria-pressed="true"] svg{color:var(--sol,var(--pine-ink))}
 .people.corto{display:inline-flex}
-.inicio .iacc{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;gap:8px;background:var(--surface);margin:14px -14px -14px;padding:10px 14px;border-top:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:0 -6px 14px rgba(50,34,24,.08)}
+.inicio .iacc{position:sticky;bottom:var(--tabh,calc(62px + env(safe-area-inset-bottom,0px)));z-index:4;display:flex;gap:8px;background:var(--surface);margin:14px -14px -14px;padding:10px 14px;border-top:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:0 -6px 14px rgba(50,34,24,.08)}
 .inicio .iacc .btn.big{flex:1;margin:0;padding:12px 8px;font-size:16px;min-height:46px}
 /* Escala de letra y toques (todas las pantallas): mínimo 13 px, botones de 40 px */
 .step,.grp .step{width:40px;height:40px;font-size:20px}
@@ -470,10 +470,11 @@ header.top.banda h1{color:var(--ink);font:800 22px "Inter";letter-spacing:-.02em
 header.top.banda h1 b{color:inherit}
 header.top.banda .ppl{background:var(--surface);color:var(--ink)}
 #app header.top.banda::after{display:none!important}
-nav.tabs{background:var(--glass2);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+nav.tabs{background:var(--surface);border-top:1px solid var(--line)}
 nav.tabs button{color:var(--mute);font:600 13px "Inter";text-transform:none}
 nav.tabs button[aria-selected="true"]{color:var(--ink);background:var(--campo);border-radius:999px}
-.inicio .iacc{background:var(--surface);border-top:1px solid var(--line);box-shadow:none}
+.inicio .iacc{background:var(--surface);border-top:1px solid var(--line);box-shadow:0 14px 0 var(--surface);border-radius:0;margin-bottom:-14px}
+.inicio{padding-bottom:24px}
 }
 @media (min-width:1100px){
 nav.tabs{background:var(--surface);border-right:1px solid var(--line)}
@@ -992,9 +993,13 @@ async function initStorage(){
 }
 
 /* ---------- vistas ---------- */
+/* alto real de la barra de pestañas, para que los botones fijos de Inicio queden justo encima sin hueco */
+function altoTabs(){try{const t=document.getElementById("tabs");if(!t||!t.offsetHeight)return;document.documentElement.style.setProperty("--tabh",t.offsetHeight+"px")}catch(e){}}
+try{addEventListener("resize",()=>altoTabs())}catch(e){}
 function render(){
   const tabs=[["inicio","Inicio"],["menu","Menú ("+planIds().length+")"],["compra","Compra"],["recetas","Recetas"],["guia","Guía"]];
   $("#tabs").innerHTML=tabs.map(([k,l])=>`<button role="tab" aria-selected="${U.tab===k}" data-act="tab" data-k="${k}">${l}</button>`).join("");
+  altoTabs();
   const head=`<header class="top banda"><div><div class="marca">${LOGO}<h1>Receta<b>rio</b></h1></div></div>
   ${U.tab==="inicio"?"":`<button class="ppl" data-act="tab" data-k="inicio" aria-label="Cambiar grupo y salida en Inicio"><b>${S.kids?`${S.people} mayores + ${S.kids} niños`:`${S.people} personas`}</b><span class="pplk">· ${esc(SALIDAS[S.salida]?SALIDAS[S.salida].n:"Acampada")} · ${S.dias||1} ${(S.dias||1)===1?"día":"días"}</span></button>`}</header>`;
   const aviso=U.nueva?`<div class="nueva"><span>Hay una versión nueva del Recetario (${esc(U.nueva)}).</span><button class="btn sm" data-act="actualizar"${U.actualizando?" disabled":""}>${U.actualizando?"Actualizando…":"Actualizar"}</button></div>`:"";
