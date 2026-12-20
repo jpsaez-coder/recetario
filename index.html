@@ -508,6 +508,8 @@ header.top.banda .ppl{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba
 <script>
 /* Categorías en tres filas que se combinan: qué plato es, dónde se come y cuándo apetece.
    Plato: una. Dónde: una o varias. Temporada: ninguna (todo el año) o una. Lo demás, etiqueta libre. */
+/* una faceta puede llevar varias opciones separadas por «|» (p. ej. «Hornillo|Fuego»): vale la receta que tenga cualquiera */
+const tiene=(r,v)=>String(v).split("|").some(x=>(r.categories||[]).includes(x));
 const FACETS=[{k:"plato",n:"Plato",one:false,v:["Desayuno","Entrante","Principal","Postre y masas","Merienda","Salsa"]},
   {k:"donde",n:"Dónde",one:false,v:["Ruta","Acampada","Casa"]},
   {k:"coc",n:"Cómo se cocina",one:false,v:["Sin cocinar","Hornillo","Fuego","Horno"]}];
@@ -1056,8 +1058,8 @@ const vProxima=()=>{
   <div class="px-c"><span>${pend?`<b>${pend}</b> ${pend===1?"cosa":"cosas"} por comprar`:"Nada por comprar"}</span><button class="btn sm" data-act="tab" data-k="${pend?"compra":"recetas"}">${pend?"Ver la compra":"Elegir recetas"}</button></div></section>`};
 const vInicio=()=>{U.f=U.f||{};const t=all(),m=planIds().length,sal=SALIDAS[S.salida]?S.salida:"finde",
   f2=Object.assign({},U.f,{donde:U.f.donde==null?DONDE[sal]:U.f.donde}),
-  n=t.filter(r=>FACETS.every(x=>!f2[x.k]||(r.categories||[]).includes(f2[x.k]))).length,
-  ch=v=>`<button class="opc" aria-pressed="${U.f.coc===v}" data-act="inicioF" data-k="coc" data-v="${esc(v)}">${opIc(v)}<span>${esc(v)}</span></button>`,
+  n=t.filter(r=>FACETS.every(x=>!f2[x.k]||tiene(r,f2[x.k]))).length,
+  ch=v=>`<button class="opc" aria-pressed="${(U.f.coc||"").split("|").includes(v)}" data-act="inicioF" data-k="coc" data-v="${esc(v)}">${opIc(v)}<span>${esc(v)}</span></button>`,
   sec=(i,id,t)=>`<h3 class="isec" id="${id}"><span class="pn">${i}</span>${t}</h3>`,
   pasos=[["p-salida","La salida"],["p-grupo","El grupo"],["p-cocina","La cocina"]];
   return vProxima()+`<div class="card inicio"><h2>Prepara tu comida</h2>
@@ -1075,7 +1077,7 @@ const vInicio=()=>{U.f=U.f||{};const t=all(),m=planIds().length,sal=SALIDAS[S.sa
   <div class="ifila"><label>Alergias e intolerancias</label>${vAlergias(null,"ctl")}</div>
   </div><div class="icol">
   ${sec(3,"p-cocina","La cocina")}
-  <div class="ifila"><label>¿Cómo cocináis?</label><div class="opcs c4">${FACETS[2].v.map(ch).join("")}</div><p class="msg">Elige una o déjalo sin marcar para ver todas.</p></div>
+  <div class="ifila"><label>¿Cómo cocináis?</label><div class="opcs c4">${FACETS[2].v.map(ch).join("")}</div><p class="msg">Elige una o varias, o déjalo sin marcar para ver todas.</p></div>
   </div></div><div class="iacc"><button class="btn big" data-act="inicioGo">Ver ${n} receta${n===1?"":"s"}</button>
   <button class="btn alt big" data-act="tab" data-k="menu">${m?`Ver mi menú (${m})`:"Ver mi menú"}</button></div></div>`};
 function vPick(id){
@@ -1088,10 +1090,10 @@ function vList(){
   U.f=U.f||{};
   const al=S.alergias||[];
   /* temporada: sin marcar es todo el año, así que sale en invierno y en verano */
-  const list=all().filter(r=>FACETS.every(f=>!U.f[f.k]||r.categories.includes(U.f[f.k])||(f.one&&!r.categories.some(c=>f.v.includes(c))))&&(!U.q.trim()||matches(r,U.q))&&!(U.apta&&etiquetas(r).alerg.some(a=>al.includes(a))));
+  const list=all().filter(r=>FACETS.every(f=>!U.f[f.k]||tiene(r,U.f[f.k])||(f.one&&!r.categories.some(c=>f.v.includes(c))))&&(!U.q.trim()||matches(r,U.q))&&!(U.apta&&etiquetas(r).alerg.some(a=>al.includes(a))));
   const fil=`<div class="fsel" style="grid-template-columns:1fr">${FACETS.slice(0,1).map(f=>`<label class="dd${U.f[f.k]?" on":""}"><span>${f.n}</span><select data-act="ffacet" data-k="${f.k}" aria-label="${f.n}"><option value="">Todos</option>${f.v.map(c=>`<option ${U.f[f.k]===c?"selected":""}>${esc(c)}</option>`).join("")}</select></label>`).join("")}</div>
-  <div class="chips" style="flex-wrap:wrap;overflow:visible;margin-bottom:10px">${FACETS.slice(1).map(f=>U.f[f.k]?`<button class="chip" aria-pressed="true" data-act="quitaF" data-k="${f.k}" aria-label="Quitar ${esc(U.f[f.k])}">${esc(U.f[f.k])} ✕</button>`:"").join("")}<button class="chip" data-act="tab" data-k="inicio">${FACETS.slice(1).some(f=>U.f[f.k])?"Cambiar":"Dónde y cómo se cocina ›"}</button></div>`;
-  const sel=FACETS.map(f=>U.f[f.k]).filter(Boolean);
+  <div class="chips" style="flex-wrap:wrap;overflow:visible;margin-bottom:10px">${FACETS.slice(1).map(f=>U.f[f.k]?`<button class="chip" aria-pressed="true" data-act="quitaF" data-k="${f.k}" aria-label="Quitar ${esc(U.f[f.k].replace(/\|/g," + "))}">${esc(U.f[f.k].replace(/\|/g," + "))} ✕</button>`:"").join("")}<button class="chip" data-act="tab" data-k="inicio">${FACETS.slice(1).some(f=>U.f[f.k])?"Cambiar":"Dónde y cómo se cocina ›"}</button></div>`;
+  const sel=FACETS.flatMap(f=>String(U.f[f.k]||"").split("|")).filter(Boolean);
   /* tus recetas solo viven en este móvil: si hace más de 30 días sin copia, un aviso (se puede posponer 7 días) */
   const DIA=864e5,dias=S.lastExport?Math.floor((Date.now()-S.lastExport)/DIA):null;
   const aviso=S.recipes.length&&(dias===null||dias>30)&&!(S.remindAt&&Date.now()<S.remindAt);
@@ -2075,7 +2077,7 @@ document.addEventListener("click",async e=>{
   if(a==="inicioGo"){U.f=U.f||{};if(U.f.donde==null)U.f.donde=DONDE[SALIDAS[S.salida]?S.salida:"finde"];U.tab="recetas";render();window.scrollTo&&window.scrollTo(0,0);return}
   if(a==="quitaF"){U.f=U.f||{};U.f[b.dataset.k]="";render();return}
   if(a==="paso"){const el=document.getElementById(b.dataset.k);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(a==="inicioF"){U.f=U.f||{};const k=b.dataset.k,v=b.dataset.v;U.f[k]=U.f[k]===v?"":v;render();return}
+  if(a==="inicioF"){U.f=U.f||{};const k=b.dataset.k,v=b.dataset.v,cur=String(U.f[k]||"").split("|").filter(Boolean);U.f[k]=(cur.includes(v)?cur.filter(x=>x!==v):[...cur,v]).join("|");render();return}
   if(a==="irBas"){U.tab="menu";U.det=U.det||{};U.det.bas=true;render();const x=document.querySelector('details[data-k="bas"]');if(x)x.scrollIntoView({block:"start"});return}
   if(a==="imprimir"){imprimir();return}
   if(a==="pdfReceta"){const r=getR(b.dataset.id);if(r)imprimir(r);return}
