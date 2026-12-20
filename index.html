@@ -437,6 +437,49 @@ main{max-width:none;margin:0 0 0 248px;padding:40px 56px 56px;min-height:100vh}
 h3.secc.grp-t{font-size:30px;margin-top:26px}
 #app[data-tab="menu"]>.card,#app[data-tab="compra"]>.card,#app[data-tab="guia"]>.card{border-left:0;border-radius:16px}
 }
+/* ESTILO 2 «Cuaderno»: ficha de cuaderno de campo: papel con puntos, borde de tinta y sombra dura, amarillo sol */
+:root{--bg:#FBF3DF;--surface:#FFFDF6;--line:#D9C7A3}
+body{background:#FBF3DF radial-gradient(#E1CFA9 1.1px,transparent 1.3px) 0 0/22px 22px}
+.card,.card.rc{background:#FFFDF6;border:2px solid #322218;border-left:2px solid #322218;border-radius:16px;box-shadow:4px 4px 0 #322218}
+.card.rc{box-shadow:4px 4px 0 var(--pc)}
+.card.rc:not(.abierta){transition:transform .12s,box-shadow .12s}
+.card.rc:not(.abierta):hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pc)}
+.pico,.rc .pico{background:var(--pp);border:2px solid #322218;border-radius:12px}
+.btn{background:var(--sol);color:#322218;border:2px solid #322218;border-radius:12px;box-shadow:3px 3px 0 #322218;font-weight:700;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #322218}
+.btn.alt{background:#fff;color:#322218;border:2px solid #322218}
+.btn.ghost{border:0;box-shadow:none;background:transparent}
+.opc,.chip{background:#fff;border:2px solid #322218;border-radius:12px;box-shadow:2px 2px 0 #322218}
+.chip{border-radius:999px}
+.opc[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--sol);color:#322218;border-color:#322218}
+.opc svg{color:#322218}.opc[aria-pressed="true"] svg{color:#322218}
+.mas{background:#322218;border:2px solid #322218;box-shadow:2px 2px 0 var(--pc)}
+.mas.on{background:#2E8B57}
+input,select,textarea{border:2px solid #322218;border-radius:12px;background:#fff}
+.busc input{border:2px solid #322218;box-shadow:3px 3px 0 #322218}
+.people{border:2px solid #322218;border-radius:12px;background:#fff}
+.step{border:2px solid #322218;background:var(--sol);color:#322218;border-radius:10px}
+.pn{background:#322218;color:var(--sol)}
+.isec{color:#322218}
+h3.grp-t{font-size:26px;text-decoration:underline;text-decoration-color:var(--pc);text-decoration-thickness:6px;text-underline-offset:6px;background:none}
+h3.grp-t::after{display:none}
+header.top.banda h1{color:#322218}
+header.top.banda h1 b{color:#fff;-webkit-text-stroke:0}
+@media (max-width:1099px){
+header.top.banda{background:var(--sol);border-bottom:2px solid #322218}
+header.top.banda .ppl{background:#fff;color:#322218;border:2px solid #322218}
+header.top.banda .ppl b,header.top.banda .pplk{color:#322218}
+nav.tabs{background:#FFFDF6;border-top:2px solid #322218}
+nav.tabs button{color:#322218}
+nav.tabs button[aria-selected="true"]{background:var(--sol);color:#322218;border:2px solid #322218;border-radius:12px}
+}
+@media (min-width:1100px){
+nav.tabs{border-right:2px solid #322218}
+header.top.banda::before{color:#322218}
+}
+.inicio .iacc{background:#FFFDF6;border-top:2px solid #322218}
+@media (min-width:1100px){.inicio .iacc{background:transparent;border:0}}
+.inicio .iacc .btn.big{box-shadow:3px 3px 0 #322218}
 </style>
 </head>
 <body>
