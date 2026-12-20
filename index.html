@@ -437,6 +437,50 @@ main{max-width:none;margin:0 0 0 248px;padding:40px 56px 56px;min-height:100vh}
 h3.secc.grp-t{font-size:30px;margin-top:26px}
 #app[data-tab="menu"]>.card,#app[data-tab="compra"]>.card,#app[data-tab="guia"]>.card{border-left:0;border-radius:16px}
 }
+@font-face{font-family:"League Gothic";font-weight:400;font-display:swap;src:url(fonts/league-gothic-400.woff2) format("woff2")}
+@font-face{font-family:"Reenie Beanie";font-weight:400;font-display:swap;src:url(fonts/reenie-beanie-400.woff2) format("woff2")}
+/* ESTILO 5 «Ilustrado»: papel kraft, fichas con cinta adhesiva, iconos como pegatinas, dibujo a lápiz de la hoguera y notas a mano */
+:root{--bg:#EFE2C8;--surface:#FFFBF1;--line:#E2D1AF;--campo:#F6ECD7;--f-tit:"League Gothic","League Spartan",sans-serif}
+body{background:#EFE2C8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.card h2,h3.grp-t,.inicio>h2{font-family:"League Gothic",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.card h2{font-size:28px}
+.card,.card.rc{background:var(--surface);border:0;border-left:0;border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 8px 18px -10px rgba(70,40,15,.45);position:relative}
+.card.plg::before,.inicio::before{content:"";position:absolute;top:-9px;left:50%;width:84px;height:20px;transform:translateX(-50%) rotate(-3deg);background:rgba(234,202,91,.7);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.isec{font:400 26px/1 "Reenie Beanie",cursive;text-transform:none;letter-spacing:0;color:#9A4B1E}
+.inicio{padding-top:120px;background:var(--surface) no-repeat right 14px top 8px/118px url(img/tipi.svg)}
+.inicio>h2{font-size:46px;line-height:.95;position:absolute;top:34px;left:18px;max-width:55%}
+.inicio>h2::after{content:"¿qué cocinamos?";display:block;font:400 28px/1 "Reenie Beanie",cursive;text-transform:none;color:#9A4B1E;letter-spacing:0;margin-top:4px}
+.pico,.rc .pico{background:var(--pp);border:3px solid #fff;border-radius:14px;box-shadow:0 3px 6px rgba(70,40,15,.3);transform:rotate(-4deg)}
+.card.rc:nth-of-type(even) .pico{transform:rotate(3deg)}
+.card.rc{margin-bottom:12px}
+.rc .tit{font:600 17px/1.25 var(--f-txt)}
+h3.grp-t{font-size:40px;line-height:1;color:var(--pine);margin-top:30px}
+h3.grp-t::after{content:"";flex:1;height:12px;background:no-repeat left center/auto 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 12'%3E%3Cpath d='M2 7c18-6 36 4 54-1s36-5 54 0 36 4 54-1 36-3 54 1' fill='none' stroke='%239A4B1E' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='1 0'/%3E%3C/svg%3E")}
+.btn{background:#9A4B1E;color:#fff;border-radius:8px;box-shadow:0 2px 0 #6B3112}
+.btn.alt{background:var(--surface);color:#9A4B1E;border:1.5px dashed #9A4B1E;box-shadow:none}
+.opc{background:var(--campo);border:1.5px dashed #C9AF82;border-radius:10px}
+.opc[aria-pressed="true"]{background:#9A4B1E;color:#fff;border:1.5px solid #9A4B1E;transform:rotate(-1.5deg)}
+.opc[aria-pressed="true"] svg{color:#fff}
+.chip{border:1.5px dashed #C9AF82;background:var(--campo)}
+.chip[aria-pressed="true"]{background:#9A4B1E;border-color:#9A4B1E;color:#fff}
+.mas{background:#9A4B1E}
+.empty{background:var(--surface) no-repeat center 12px/90px url(img/tipi.svg);padding-top:110px;border-radius:6px}
+@media (max-width:1099px){
+header.top.banda{background:#3A1F10}
+nav.tabs{background:#3A1F10}
+}
+@media (min-width:1100px){
+nav.tabs{background:#3A1F10}
+nav.tabs::before{font:400 36px/1 "League Gothic",sans-serif}
+header.top.banda::before{font:400 72px/1 "League Gothic",sans-serif;color:#3A1F10}
+.inicio{padding:150px 0 0;background:transparent no-repeat right 20px top 0/150px url(img/tipi.svg);box-shadow:none}
+.inicio::before{display:none}
+.inicio>h2{display:block;top:24px;left:4px;font-size:64px}
+#app[data-tab="inicio"] header.top.banda::before{content:""}
+.inicio .icol{border:0;border-radius:6px;box-shadow:0 8px 18px -10px rgba(70,40,15,.45);position:relative}
+.inicio .icol::before{content:"";position:absolute;top:-9px;left:50%;width:84px;height:20px;transform:translateX(-50%) rotate(2deg);background:rgba(234,202,91,.7)}
+#app[data-tab="recetas"]>.card.rc:not(.abierta){border:0;border-radius:6px}
+}
 </style>
 </head>
 <body>
