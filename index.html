@@ -437,6 +437,52 @@ main{max-width:none;margin:0 0 0 248px;padding:40px 56px 56px;min-height:100vh}
 h3.secc.grp-t{font-size:30px;margin-top:26px}
 #app[data-tab="menu"]>.card,#app[data-tab="compra"]>.card,#app[data-tab="guia"]>.card{border-left:0;border-radius:16px}
 }
+@font-face{font-family:"League Gothic";font-weight:400;font-display:swap;src:url(fonts/league-gothic-400.woff2) format("woff2")}
+@font-face{font-family:"Reenie Beanie";font-weight:400;font-display:swap;src:url(fonts/reenie-beanie-400.woff2) format("woff2")}
+/* ESTILO 6 «Limpio»: blanco y gris muy claro, una sola letra (Inter) grande y apretada, negro cálido con amarillo de acento, píldoras y mucho aire */
+:root{--bg:#F6F5F2;--surface:#FFFFFF;--ink:#1E1915;--mute:#7B726B;--line:#ECE9E4;--pine:#1E1915;--pine-ink:#FFFFFF;--campo:#F1EFEB;--sol:#F2C94C;--f-tit:"Inter",system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink)}
+h1,h2,h3,.card h2,h3.secc,h3.grp-t{font-family:"Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;text-transform:none}
+.card,.card.rc{background:#fff;border:0;border-left:0;border-radius:24px;box-shadow:0 1px 2px rgba(30,25,21,.04)}
+.card h2{font-size:20px}
+.isec{font:700 12px/1 "Inter";letter-spacing:.08em;color:var(--mute)}
+.pn{background:var(--sol);color:var(--ink)}
+.inicio>h2{font-size:30px;letter-spacing:-.03em}
+.opc{background:var(--campo);border-radius:18px;border:0}.opc svg{color:var(--ink)}
+.opc[aria-pressed="true"]{background:var(--ink);color:#fff}.opc[aria-pressed="true"] svg{color:var(--sol)}
+.chip{background:var(--campo);border:0;border-radius:999px}.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.btn{background:var(--ink);color:#fff;border-radius:999px;font-weight:700}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.people,.ppl{border:0;background:var(--campo);border-radius:999px}.step{border:0;background:#fff;border-radius:50%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input,select,textarea{background:var(--campo);border:0;border-radius:14px}
+.busc{background:var(--bg)}.busc input{border:0;background-color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.15);border-radius:18px}
+.pico,.rc .pico{border-radius:50%;background:var(--pp)}
+.rc .tit{font:600 17px/1.25 "Inter"}
+.mas{background:var(--campo);color:var(--ink);box-shadow:none}.mas.on{background:var(--sol);color:var(--ink)}
+h3.grp-t{font-size:28px;letter-spacing:-.03em;margin-top:28px;color:var(--ink)}
+h3.grp-t::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--pc);flex:none}
+h3.grp-t::after{display:none}
+@media (max-width:1099px){
+header.top.banda{background:rgba(246,245,242,.92);backdrop-filter:blur(10px)}
+header.top.banda h1{color:var(--ink);font:800 22px "Inter";letter-spacing:-.02em;text-transform:none}
+header.top.banda h1 b{color:#C99A1E}
+header.top.banda .ppl{background:#fff;color:var(--ink)}
+#app header.top.banda::after{display:none!important}
+nav.tabs{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+nav.tabs button{color:var(--mute);font:600 13px "Inter";text-transform:none}
+nav.tabs button[aria-selected="true"]{color:var(--ink);background:var(--campo);border-radius:999px}
+.inicio .iacc{background:#fff;border-top:1px solid var(--line);box-shadow:none}
+}
+@media (min-width:1100px){
+nav.tabs{background:#fff;border-right:1px solid var(--line)}
+nav.tabs::before{content:"Recetario";color:var(--ink);font:800 24px "Inter";letter-spacing:-.02em}
+nav.tabs button{color:var(--mute);font:600 15px "Inter";text-transform:none}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-radius:999px}
+header.top.banda::before{font:800 56px/1 "Inter";letter-spacing:-.04em;text-transform:none;color:var(--ink)}
+header.top.banda .ppl{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.inicio .icol{border:0;border-radius:24px;box-shadow:0 1px 2px rgba(30,25,21,.04)}
+#app[data-tab="recetas"]>.card.rc:not(.abierta){border:0;border-radius:20px}
+}
 </style>
 </head>
 <body>
