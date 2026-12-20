@@ -438,7 +438,8 @@ h3.secc.grp-t{font-size:30px;margin-top:26px}
 #app[data-tab="menu"]>.card,#app[data-tab="compra"]>.card,#app[data-tab="guia"]>.card{border-left:0;border-radius:16px}
 }
 /* Estilo «Limpio» (elegido por Paula el 20-12-2026): blanco y gris muy claro, una sola letra (Inter) grande y apretada, negro cálido con amarillo de acento, píldoras y mucho aire */
-:root{--bg:#F6F5F2;--surface:#FFFFFF;--ink:#1E1915;--mute:#7B726B;--line:#ECE9E4;--pine:#1E1915;--pine-ink:#FFFFFF;--campo:#F1EFEB;--sol:#F2C94C;--f-tit:"Inter",system-ui,sans-serif}
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#F6F5F2;--surface:#FFFFFF;--ink:#1E1915;--mute:#7B726B;--line:#ECE9E4;--pine:#1E1915;--pine-ink:#FFFFFF;--campo:#F1EFEB;--sol:#F2C94C;--ochre:#334399;--ochre-bg:#E4E9FA;--danger:#A33A2B;--banda:#F6F5F2;--tabbg:#FFFFFF;--tabink:#7B726B;--tabon:#1E1915;--noche:#1E1915;--f-tit:"Inter",system-ui,sans-serif;color-scheme:light}
+:root .pl-0,:root:not([data-theme="light"]) .pl-0{--pc:#B7860B;--pp:#FFE7A8}:root .pl-1,:root:not([data-theme="light"]) .pl-1{--pc:#2F7FB5;--pp:#CFE6F5}:root .pl-2,:root:not([data-theme="light"]) .pl-2{--pc:#2E8B57;--pp:#CDEBD3}:root .pl-3,:root:not([data-theme="light"]) .pl-3{--pc:#C2507A;--pp:#FAD4E1}:root .pl-4,:root:not([data-theme="light"]) .pl-4{--pc:#D0603F;--pp:#FFD6C9}:root .pl-5,:root:not([data-theme="light"]) .pl-5{--pc:#6E8B1E;--pp:#E6F2BF}
 body{background:var(--bg);color:var(--ink)}
 h1,h2,h3,.card h2,h3.secc,h3.grp-t{font-family:"Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;text-transform:none}
 .card,.card.rc{background:#fff;border:0;border-left:0;border-radius:24px;box-shadow:0 1px 2px rgba(30,25,21,.04)}
