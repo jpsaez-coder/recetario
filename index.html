@@ -1074,8 +1074,8 @@ const OPIC={ruta:'<path d="M8 7V5a4 4 0 0 1 8 0v2"/><rect x="5" y="7" width="14"
 const opIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${OPIC[k]||""}</svg>`;
 const vInicio=()=>{U.f=U.f||{};const t=all(),m=planIds().length,sal=SALIDAS[S.salida]?S.salida:"finde",
   f2=Object.assign({},U.f,{donde:U.f.donde==null?DONDE[sal]:U.f.donde}),
-  n=t.filter(r=>FACETS.every(x=>!f2[x.k]||(r.categories||[]).includes(f2[x.k]))).length,
-  ch=v=>`<button class="opc" aria-pressed="${U.f.coc===v}" data-act="inicioF" data-k="coc" data-v="${esc(v)}">${opIc(v)}<span>${esc(v)}</span></button>`,
+  n=t.filter(r=>FACETS.every(x=>!f2[x.k]||f2[x.k].split("|").some(c=>(r.categories||[]).includes(c)))).length,
+  ch=v=>`<button class="opc" aria-pressed="${(U.f.coc||"").split("|").includes(v)}" data-act="inicioF" data-k="coc" data-v="${esc(v)}">${opIc(v)}<span>${esc(v)}</span></button>`,
   sec=(i,id,t)=>`<h3 class="isec" id="${id}"><span class="pn">${i}</span>${t}</h3>`,
   pasos=[["p-salida","La salida"],["p-grupo","El grupo"],["p-cocina","La cocina"]];
   return `<div class="card inicio">
@@ -1104,10 +1104,10 @@ function vList(){
   U.f=U.f||{};
   const al=S.alergias||[];
   /* temporada: sin marcar es todo el año, así que sale en invierno y en verano */
-  const list=all().filter(r=>FACETS.every(f=>!U.f[f.k]||r.categories.includes(U.f[f.k])||(f.one&&!r.categories.some(c=>f.v.includes(c))))&&(!U.q.trim()||matches(r,U.q))&&!(U.apta&&etiquetas(r).alerg.some(a=>al.includes(a))));
+  const list=all().filter(r=>FACETS.every(f=>!U.f[f.k]||U.f[f.k].split("|").some(c=>r.categories.includes(c))||(f.one&&!r.categories.some(c=>f.v.includes(c))))&&(!U.q.trim()||matches(r,U.q))&&!(U.apta&&etiquetas(r).alerg.some(a=>al.includes(a))));
   const fil=`<div class="fsel" style="grid-template-columns:1fr">${FACETS.slice(0,1).map(f=>`<label class="dd${U.f[f.k]?" on":""}"><span>${f.n}</span><select data-act="ffacet" data-k="${f.k}" aria-label="${f.n}"><option value="">Todos</option>${f.v.map(c=>`<option ${U.f[f.k]===c?"selected":""}>${esc(c)}</option>`).join("")}</select></label>`).join("")}</div>
-  <div class="chips" style="flex-wrap:wrap;overflow:visible;margin-bottom:10px">${FACETS.slice(1).map(f=>U.f[f.k]?`<button class="chip" aria-pressed="true" data-act="quitaF" data-k="${f.k}" aria-label="Quitar ${esc(U.f[f.k])}">${esc(U.f[f.k])} ✕</button>`:"").join("")}<button class="chip" data-act="tab" data-k="inicio">${FACETS.slice(1).some(f=>U.f[f.k])?"Cambiar":"Dónde y cómo se cocina ›"}</button>${vistaHTML()}</div>`;
-  const sel=FACETS.map(f=>U.f[f.k]).filter(Boolean);
+  <div class="chips" style="flex-wrap:wrap;overflow:visible;margin-bottom:10px">${FACETS.slice(1).map(f=>U.f[f.k]?`<button class="chip" aria-pressed="true" data-act="quitaF" data-k="${f.k}" aria-label="Quitar ${esc(U.f[f.k].split("|").join(" o "))}">${esc(U.f[f.k].split("|").join(" o "))} ✕</button>`:"").join("")}<button class="chip" data-act="tab" data-k="inicio">${FACETS.slice(1).some(f=>U.f[f.k])?"Cambiar":"Dónde y cómo se cocina ›"}</button>${vistaHTML()}</div>`;
+  const sel=FACETS.flatMap(f=>(U.f[f.k]||"").split("|")).filter(Boolean);
   /* tus recetas solo viven en este móvil: si hace más de 30 días sin copia, un aviso (se puede posponer 7 días) */
   const DIA=864e5,dias=S.lastExport?Math.floor((Date.now()-S.lastExport)/DIA):null;
   const aviso=S.recipes.length&&(dias===null||dias>30)&&!(S.remindAt&&Date.now()<S.remindAt);
@@ -2090,7 +2090,7 @@ document.addEventListener("click",async e=>{
   if(a==="inicioGo"){U.f=U.f||{};if(U.f.donde==null)U.f.donde=DONDE[SALIDAS[S.salida]?S.salida:"finde"];U.tab="recetas";render();window.scrollTo&&window.scrollTo(0,0);return}
   if(a==="quitaF"){U.f=U.f||{};U.f[b.dataset.k]="";render();return}
   if(a==="paso"){const el=document.getElementById(b.dataset.k);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(a==="inicioF"){U.f=U.f||{};const k=b.dataset.k,v=b.dataset.v;U.f[k]=U.f[k]===v?"":v;render();return}
+  if(a==="inicioF"){U.f=U.f||{};const k=b.dataset.k,v=b.dataset.v;if(k==="coc"){const l=(U.f.coc||"").split("|").filter(Boolean);U.f.coc=(l.includes(v)?l.filter(x=>x!==v):[...l,v]).join("|")}else U.f[k]=U.f[k]===v?"":v;render();return}
   if(a==="irBas"){U.tab="menu";U.det=U.det||{};U.det.bas=true;render();const x=document.querySelector('details[data-k="bas"]');if(x)x.scrollIntoView({block:"start"});return}
   if(a==="imprimir"){imprimir();return}
   if(a==="pdfReceta"){const r=getR(b.dataset.id);if(r)imprimir(r);return}
