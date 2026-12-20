@@ -437,6 +437,56 @@ main{max-width:none;margin:0 0 0 248px;padding:40px 56px 56px;min-height:100vh}
 h3.secc.grp-t{font-size:30px;margin-top:26px}
 #app[data-tab="menu"]>.card,#app[data-tab="compra"]>.card,#app[data-tab="guia"]>.card{border-left:0;border-radius:16px}
 }
+@font-face{font-family:"League Gothic";font-weight:400;font-display:swap;src:url(fonts/league-gothic-400.woff2) format("woff2")}
+@font-face{font-family:"Reenie Beanie";font-weight:400;font-display:swap;src:url(fonts/reenie-beanie-400.woff2) format("woff2")}
+/* ESTILO 4 «Como la web»: fondo blanco y mucho aire, títulos League Gothic, notas a mano, foto de fogata en Inicio, recetas como índice de revista */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--line:#EFE5D6;--campo:#F7F1E7;--f-tit:"League Gothic","League Spartan",sans-serif}
+body{background:#fff}
+.card h2,h3.secc,h3.grp-t,.inicio>h2{font-family:"League Gothic",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.card{border:0;border-left:0;box-shadow:none;background:#fff;border-radius:0}
+details.plg.card,.card.plg{border-bottom:1px solid var(--line);padding:16px 2px}
+.card h2{font-size:30px;line-height:1}
+.isec{font:400 26px/1 "Reenie Beanie",cursive;letter-spacing:0;text-transform:none;color:var(--pine)}
+.inicio{padding:6px 2px}
+.inicio>h2{font-size:44px;line-height:.95}
+.inicio .icol{background:transparent}
+/* Inicio: foto grande arriba */
+#app[data-tab="inicio"] header.top.banda{min-height:230px;align-items:flex-start;background:linear-gradient(180deg,rgba(20,10,4,.15),rgba(20,10,4,.75)),url(img/fogata.webp) center 65%/cover;border-radius:0 0 22px 22px}
+#app[data-tab="inicio"] header.top.banda::after{content:"¿Qué cocinamos hoy?";display:block!important;position:absolute;left:18px;right:auto;bottom:18px;width:auto;height:auto;background:none;font:400 40px/1 "Reenie Beanie",cursive;color:#EACA5B}
+/* Recetas como índice */
+.card.rc,#app[data-tab="recetas"]>.card.rc:not(.abierta){background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;margin:0;padding:14px 2px}
+.rc .tit{font:600 18px/1.25 var(--f-txt)}
+.pico,.rc .pico{border-radius:50%;width:46px;height:46px}
+.mas{background:transparent;color:var(--pine);border:1.5px solid var(--pine)}
+.mas.on{background:var(--pine);color:#fff}
+h3.grp-t{font-size:44px;line-height:1;margin-top:34px;color:var(--pine)}
+h3.grp-t::after{content:"";flex:1;height:10px;background:no-repeat left center/auto 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10'%3E%3Cpath d='M2 6c20-5 40 3 60-1s40-4 60 1 40 2 76-2' fill='none' stroke='%23EACA5B' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.btn{background:var(--sol);color:#2A160B;border-radius:999px;font-weight:700}
+.btn.alt{background:#fff;color:var(--pine);border:1.5px solid var(--pine)}
+.opc{background:var(--campo);border-radius:14px}
+.opc[aria-pressed="true"]{background:var(--pine);color:#fff}
+.chip{background:var(--campo);border:0}
+@media (max-width:1099px){
+header.top.banda{background:#fff;border-bottom:1px solid var(--line)}
+header.top.banda h1{color:var(--pine)}
+header.top.banda .ppl{background:var(--campo);color:var(--pine)}
+#app[data-tab="inicio"] header.top.banda h1{color:#fff}
+nav.tabs{background:#fff;border-top:1px solid var(--line)}
+nav.tabs button{color:var(--mute)}
+nav.tabs button[aria-selected="true"]{color:var(--pine);background:transparent;box-shadow:inset 0 -3px 0 var(--sol);border-radius:0}
+.inicio .iacc{border-top:1px solid var(--line);box-shadow:none}
+}
+@media (min-width:1100px){
+header.top.banda::before{font:400 76px/1 "League Gothic",sans-serif;letter-spacing:.01em;color:var(--pine)}
+#app[data-tab="inicio"] header.top.banda{min-height:300px;padding:28px;border-radius:24px;margin-bottom:28px;align-items:flex-end}
+#app[data-tab="inicio"] header.top.banda::before{color:#fff;position:absolute;left:32px;bottom:72px}
+#app[data-tab="inicio"] header.top.banda::after{left:34px;bottom:26px;font-size:44px}
+#app[data-tab="inicio"] header.top.banda .ppl{display:none}
+nav.tabs::before{font:400 34px/1 "League Gothic",sans-serif}
+.inicio .icol{border:0;border-top:1px solid var(--line);border-radius:0;padding:4px 4px 12px;background:transparent}
+.inicio .icol:nth-child(n){border-top:1px solid var(--line)}
+#app[data-tab="recetas"]>.card.rc:not(.abierta){border-top:0}
+}
 </style>
 </head>
 <body>
