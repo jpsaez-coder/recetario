@@ -492,6 +492,7 @@ header.top.banda .ppl{background:var(--surface);color:var(--ink);box-shadow:0 1p
 @media (max-width:1099px){header.top.banda .marca{display:none}#app[data-tab="inicio"]>header.top.banda{display:none}#app[data-tab="inicio"]{padding-top:14px}header.top.banda{justify-content:flex-end}}
 .ifila.dos{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}.ifila.dos>div{flex:none}.ifila.dos>div+div{margin-left:auto}.ifila.dos label{display:block;font-weight:600;margin-bottom:8px}
 .foto-big.corta{height:150px;max-height:150px;cursor:pointer}.card.rc.confoto .rtit{padding-left:2px}
+.interr{width:58px;height:34px;border-radius:999px;border:0;padding:3px;background:var(--line);display:inline-flex;align-items:center;cursor:pointer;transition:background .2s;margin-top:9px}.interr span{width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.interr[aria-checked="true"]{background:#34A853}.interr[aria-checked="true"] span{transform:translateX(24px)}
 .dias-fila{justify-content:flex-start;gap:14px;align-items:center}.dias-fila .people{padding:3px;gap:4px;width:auto;flex:none}.dias-fila .step{width:32px;height:32px;font-size:18px}.dias-fila .people b{min-width:24px;font-size:16px}
 </style>
 </head>
@@ -1041,7 +1042,7 @@ const vInicio=()=>{U.f=U.f||{};const t=all(),m=planIds().length,sal=SALIDAS[S.sa
     <div class="icols"><div class="icol">
   ${sec(1,"p-salida","Salida")}
   <div class="ifila"><label>¿Dónde?</label><div class="opcs">${vSalida(null,"ctl")}</div></div>
-  <div class="ifila dos"><div><label>Días</label><div class="people corto"><button class="step" data-act="dias" data-d="-1" aria-label="Menos días">−</button><b class="cnt" style="text-align:center">${S.dias||1}</b><button class="step" data-act="dias" data-d="1" aria-label="Más días">+</button></div></div>${sal==="finde"?`<div><label>Nevera</label><div class="chips wr"><button class="chip" aria-pressed="${!!S.nevera}" data-act="neveraSet" data-v="1">Sí</button><button class="chip" aria-pressed="${!S.nevera}" data-act="neveraSet" data-v="0">No</button></div></div>`:""}</div>
+  <div class="ifila dos"><div><label>Días</label><div class="people corto"><button class="step" data-act="dias" data-d="-1" aria-label="Menos días">−</button><b class="cnt" style="text-align:center">${S.dias||1}</b><button class="step" data-act="dias" data-d="1" aria-label="Más días">+</button></div></div>${sal==="finde"?`<div><label>Nevera</label><button class="interr" role="switch" aria-checked="${!!S.nevera}" aria-label="Tenéis nevera" data-act="neveraSet" data-v="${S.nevera?"0":"1"}"><span></span></button></div>`:""}</div>
   </div><div class="icol">
   ${sec(2,"p-grupo","Grupo")}
   <div class="ifila"><label>Personas</label><div class="grp" style="margin-top:0"><div class="people" aria-label="12 años o más"><small>+12 años</small><button class="step" data-act="pm" data-d="-1" aria-label="Menos mayores">−</button><input class="cnt" type="number" inputmode="numeric" min="0" max="999" value="${S.people}" data-act="nPeople" aria-label="Número de personas de 12 años o más"><button class="step" data-act="pm" data-d="1" aria-label="Más mayores">+</button></div>
