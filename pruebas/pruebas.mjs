@@ -372,7 +372,7 @@ caso("el service worker guarda precios.json",/"precios\.json"/.test(fs.readFileS
 // Inicio reúne los ajustes del grupo y la salida; Menú solo los resume
 {T.S.salida="ruta";T.S.dias=2;T.S.veg=1;T.S.alergias=["Gluten"];T.U.f={};
 T.S.menu=[T.all()[0].id];const ini=T.vInicio(),men=T.vMenu();
-caso("Inicio tiene vegetarianos, alergias y dónde",[/Vegetarianos/.test(ini),/Alergias e intolerancias/.test(ini),/data-act="salida"/.test(ini),/Ver \d+ receta/.test(ini)],[true,true,true,true]);
+caso("Inicio tiene vegetarianos, alergias y dónde",[/Vegetarianos/.test(ini),/Alergias/.test(ini),/data-act="salida"/.test(ini),/Ver \d+ receta/.test(ini)],[true,true,true,true]);
 caso("Menú ya no repite los controles",[/data-act="salida"/.test(men),/data-act="algChk"/.test(men),/data-act="veg"/.test(men)],[false,false,false]);
 caso("Menú resume lo elegido",(men.match(/class="resumen"><span>([^<]*)/)||[])[1],"Ruta · 2 días · 1 vegetariano · sin gluten");
 T.S.salida="finde";T.S.dias=1;T.S.veg=0;T.S.alergias=[];T.S.menu=[]}

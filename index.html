@@ -505,6 +505,9 @@ header.top.banda .ppl{background:var(--surface);color:var(--ink);box-shadow:0 1p
 .px-m p{margin:0;font:500 14px/1.35 "Inter";color:rgba(255,255,255,.8)}
 .px-c{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font:500 15px "Inter"}.px-c b{color:var(--sol);font-weight:800}
 .card.prox .btn{background:var(--sol);color:var(--osc)}
+.card.prox .px-top{align-items:flex-start}.card.prox .px-n{display:flex;align-items:baseline;gap:10px}.card.prox .px-n small{margin:0;font:700 20px/1 "Inter";color:rgba(255,255,255,.85)}
+.px-m1{margin:10px 0 0;font:600 16px/1.3 "Inter";color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.px-m1 span{color:var(--sol);font-weight:700;margin-right:8px}
+.card.prox .px-b{width:100%;margin-top:14px;min-height:46px;font-size:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card.prox{background:#2C2621}}:root[data-theme="dark"] .card.prox{background:#2C2621}
 .tdia>summary{font-size:14px;color:var(--mute)}.tdia .cambiar{color:var(--mute);text-decoration:underline;margin-left:4px;font-weight:400}
 .dias-fila{justify-content:flex-start;gap:14px;align-items:center}.dias-fila .people{padding:3px;gap:4px;width:auto;flex:none}.dias-fila .step{width:32px;height:32px;font-size:18px}.dias-fila .people b{min-width:24px;font-size:16px}
@@ -1051,47 +1054,41 @@ const vProxima=()=>{
   const f=/^\d{4}-\d{2}-\d{2}$/.test(S.fecha||"")?new Date(S.fecha+"T00:00:00"):null,dif=f?Math.round((f-hoy)/864e5):null,
    dia=dif!=null&&dif<=0&&1-dif<=D?1-dif:0,pasada=dif!=null&&dif<0&&!dia;
   let big,sub;
-  if(dif==null){big="¿Cuándo?";sub="Pon la fecha de la salida"}
-  else if(pasada){big="Ya fue";sub="Pon la fecha de la próxima"}
-  else if(dia){big=dif===0?"Hoy":"Día "+dia;sub=D>1?`de ${D} · ¡a disfrutarla!`:"¡a disfrutarla!"}
-  else{big=String(dif);sub=dif===1?"día para la salida":"días para la salida"}
-  const di=dia||1,sal=SALIDAS[S.salida]?S.salida:"finde",
-   gente=S.kids?`${S.people} mayores + ${S.kids} niños`:`${S.people} personas`,
-   fTxt=f?f.toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"}):"Elegir fecha",
-   fila=m=>{const ids=(S.plan&&S.plan[di+"|"+m])||[];if(!ids.length)return "";
-    const nom=ids.map(id=>{if(id===CASA)return "De casa";const r=getM(id);return r?corto(r):""}).filter(Boolean).join(" · ");
-    return nom?`<li><b>${m}</b><span>${esc(nom)}</span></li>`:""},
-   filas=MOMS.map(fila).join(""),sinDia=!filas&&planIds().length;
+  if(dif==null){big="?";sub="¿Cuándo salís?"}
+  else if(pasada){big="✓";sub="¿Y la próxima?"}
+  else if(dia){big=dif===0?"Hoy":"Día "+dia;sub="¡A disfrutar!"}
+  else{big=String(dif);sub=dif===1?"día":"días"}
+  const di=dia||1,
+   fTxt=f?f.toLocaleDateString("es-ES",{day:"numeric",month:"short"}):"Fecha",
+   prim=MOMS.map(m=>{const ids=(S.plan&&S.plan[di+"|"+m])||[];const nom=ids.map(id=>{if(id===CASA)return "De casa";const r=getM(id);return r?corto(r):""}).filter(Boolean)[0];return nom?[m,nom]:null}).find(Boolean);
   let pend=0;
   try{const rs0=planIds().map(getM).filter(Boolean),sr=sueltosRecipe(RAC(),HEADS());pend=shopList(sr?[...rs0,sr]:rs0,RAC()).filter(i=>!i.have).length}catch(e){}
-  return `<section class="card prox" aria-label="Próxima salida"><div class="px-top"><span class="px-k">Próxima salida</span><label class="px-f">${esc(fTxt)}<input type="date" data-act="fecha" value="${esc(S.fecha||"")}" aria-label="Fecha de la salida"></label></div>
-  <div class="px-main"><div class="px-n"><b>${esc(big)}</b><small>${esc(sub)}</small></div><div class="px-p"><span>${esc(SALIDAS[sal].n)}</span><span>${D} ${D===1?"día":"días"}</span><span>${esc(gente)}</span></div></div>
-  <div class="px-m"><h4>${dia?(dif===0?"Menú de hoy":"Menú del día "+dia):"Menú del día 1"}</h4>${filas?`<ul>${filas}</ul>`:`<p>${sinDia?"Tienes recetas en el menú, pero sin repartir por días.":"Aún no has elegido recetas."}</p>`}</div>
-  <div class="px-c"><span>${pend?`<b>${pend}</b> ${pend===1?"cosa":"cosas"} por comprar`:"Nada por comprar"}</span><button class="btn sm" data-act="tab" data-k="${pend?"compra":"recetas"}">${pend?"Ver la compra":"Elegir recetas"}</button></div></section>`};
+  return `<section class="card prox" aria-label="Próxima salida"><div class="px-top"><div class="px-n"><b>${esc(big)}</b><small>${esc(sub)}</small></div><label class="px-f">${esc(fTxt)}<input type="date" data-act="fecha" value="${esc(S.fecha||"")}" aria-label="Fecha de la salida"></label></div>
+  ${prim?`<p class="px-m1"><span>${esc(prim[0])}</span>${esc(prim[1])}</p>`:""}
+  <button class="btn px-b" data-act="tab" data-k="${pend?"compra":"recetas"}">${pend?`Ver la compra · ${pend}`:"Elegir recetas"}</button></section>`};
 const vInicio=()=>{U.f=U.f||{};const t=all(),m=planIds().length,sal=SALIDAS[S.salida]?S.salida:"finde",
   f2=Object.assign({},U.f,{donde:U.f.donde==null?DONDE[sal]:U.f.donde}),
   n=t.filter(r=>FACETS.every(x=>!f2[x.k]||tiene(r,f2[x.k]))).length,
   ch=v=>`<button class="opc" aria-pressed="${(U.f.coc||"").split("|").includes(v)}" data-act="inicioF" data-k="coc" data-v="${esc(v)}">${opIc(v)}<span>${esc(v)}</span></button>`,
   sec=(i,id,t)=>`<h3 class="isec" id="${id}"><span class="pn">${i}</span>${t}</h3>`,
   pasos=[["p-salida","La salida"],["p-grupo","El grupo"],["p-cocina","La cocina"]];
-  return vProxima()+`<div class="card inicio"><h2>Prepara tu comida</h2>
-  <ol class="pasos">${pasos.map(([id,t],i)=>`<li><button data-act="paso" data-k="${id}"><span class="pn">${i+1}</span>${t}</button></li>`).join("")}</ol>
-  <div class="icols"><div class="icol">
-  ${sec(1,"p-salida","La salida")}
+  return vProxima()+`<div class="card inicio">
+    <div class="icols"><div class="icol">
+  ${sec(1,"p-salida","Salida")}
   <div class="ifila"><label>¿Dónde?</label><div class="opcs">${vSalida(null,"ctl")}</div></div>
-  ${sal==="finde"?`<div class="ifila"><label>¿Tenéis nevera?</label><div class="chips wr"><button class="chip" aria-pressed="${!!S.nevera}" data-act="neveraSet" data-v="1">Sí</button><button class="chip" aria-pressed="${!S.nevera}" data-act="neveraSet" data-v="0">No</button></div></div>`:""}
+  ${sal==="finde"?`<div class="ifila"><label>Nevera</label><div class="chips wr"><button class="chip" aria-pressed="${!!S.nevera}" data-act="neveraSet" data-v="1">Sí</button><button class="chip" aria-pressed="${!S.nevera}" data-act="neveraSet" data-v="0">No</button></div></div>`:""}
   <div class="ifila"><label>Días</label><div class="people corto"><button class="step" data-act="dias" data-d="-1" aria-label="Menos días">−</button><b class="cnt" style="text-align:center">${S.dias||1}</b><button class="step" data-act="dias" data-d="1" aria-label="Más días">+</button></div></div>
   </div><div class="icol">
-  ${sec(2,"p-grupo","El grupo")}
+  ${sec(2,"p-grupo","Grupo")}
   <div class="ifila"><label>Personas</label><div class="grp" style="margin-top:0"><div class="people" aria-label="12 años o más"><small>+12 años</small><button class="step" data-act="pm" data-d="-1" aria-label="Menos mayores">−</button><input class="cnt" type="number" inputmode="numeric" min="0" max="999" value="${S.people}" data-act="nPeople" aria-label="Número de personas de 12 años o más"><button class="step" data-act="pm" data-d="1" aria-label="Más mayores">+</button></div>
    <div class="people" aria-label="Hasta 11 años"><small>-12 años</small><button class="step" data-act="pk" data-d="-1" aria-label="Menos niños">−</button><input class="cnt" type="number" inputmode="numeric" min="0" max="999" value="${S.kids||0}" data-act="nKids" aria-label="Número de niños hasta 11 años"><button class="step" data-act="pk" data-d="1" aria-label="Más niños">+</button></div></div></div>
   <div class="ifila"><label>Vegetarianos</label>${vVeg(null,"ctl")}</div>
-  <div class="ifila"><label>Alergias e intolerancias</label>${vAlergias(null,"ctl")}</div>
+  <div class="ifila">${vAlergias(null,"ctl")}</div>
   </div><div class="icol">
-  ${sec(3,"p-cocina","La cocina")}
-  <div class="ifila"><label>¿Cómo cocináis?</label><div class="opcs c4">${FACETS[2].v.map(ch).join("")}</div><p class="msg">Elige una o varias, o déjalo sin marcar para ver todas.</p></div>
+  ${sec(3,"p-cocina","Cocina")}
+  <div class="ifila"><div class="opcs c4">${FACETS[2].v.map(ch).join("")}</div></div>
   </div></div><div class="iacc"><button class="btn big" data-act="inicioGo">Ver ${n} receta${n===1?"":"s"}</button>
-  <button class="btn alt big" data-act="tab" data-k="menu">${m?`Ver mi menú (${m})`:"Ver mi menú"}</button></div></div>`};
+  <button class="btn alt big" data-act="tab" data-k="menu">${m?`Mi menú (${m})`:"Mi menú"}</button></div></div>`};
 function vPick(id){
   const r=getR(id)||getM(id);if(!r)return "";
   const D=S.dias||1,pl=S.plan||{},sug=m=>{const x=MOM_DE[r.categories.find(c=>MOM_DE[c])];return x===m||(x==="Comida"&&m==="Cena")};
