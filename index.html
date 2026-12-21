@@ -262,7 +262,6 @@ a.web b{display:block;font:700 17px "League Spartan",sans-serif}a.web small{disp
 .mas{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--pine);background:transparent;color:var(--pine);display:grid;place-items:center;padding:0}
 .mas .ic{color:currentColor}.mas.on{background:var(--pine);color:var(--pine-ink)}
 .rc .foto-big{width:calc(100% + 22px);margin:-8px -10px 10px -12px}
-.rc[class] .rcab+.aprox{margin-left:48px}
 
 /* ===== Estilo «Fogata» con colores «Fresco» (elegido por JPS el 02-11): azul noche, blanco y un pastel por tipo de plato ===== */
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
@@ -519,7 +518,7 @@ header.top.banda .ppl{background:var(--surface);color:var(--ink);box-shadow:0 1p
 @media (min-width:1100px){.gpanel{grid-template-columns:repeat(3,1fr);gap:16px}.gtile{min-height:170px;padding:22px}.gtile svg{width:36px;height:36px}.gtile.ancha{grid-column:span 2;min-height:170px}#app[data-tab="guia"]:has(.gpanel){display:block}}
 .dias-fila{justify-content:flex-start;gap:14px;align-items:center}.dias-fila .people{padding:3px;gap:4px;width:auto;flex:none}.dias-fila .step{width:32px;height:32px;font-size:18px}.dias-fila .people b{min-width:24px;font-size:16px}
 .ifila.dos>div:first-child .grp{flex-direction:column;align-items:flex-start;width:auto;flex-wrap:nowrap}.vegcol .msg{display:none}.vegcol .row{margin:0;flex-wrap:nowrap}.ifila.dos{flex-wrap:nowrap}.vegcol .people{padding:5px 4px;gap:2px}.vegcol .step{width:34px;height:34px}.vegcol .people b{min-width:22px}
-/* iPad (1.79.1): Inicio sin desbordes, píldora del grupo legible y filas de pliegue más compactas */
+/* iPad (1.79.2): Inicio sin desbordes, píldora del grupo legible y filas de pliegue más compactas */
 @media (min-width:1100px){
 .inicio{background:transparent;box-shadow:none;overflow:visible}
 .inicio .icols{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
@@ -1178,7 +1177,7 @@ function vList(){
     const fs=fotoSrc(r);
     const enMenu=(S.menu||[]).includes(r.id);
     /* una fila: tocar el nombre abre la receta; «+» la pone en el menú (✓ si ya está) */
-    return `${grupo}<article class="card rc${open?" abierta":""} pl-${Math.max(0,PL.indexOf(platoDe(r)))}">${fs?`<img class="foto-big${open?"":" corta"}"${fotoPos(r)} src="${esc(fs)}" alt="" loading="lazy" data-act="open" data-id="${r.id}">`:""}<div class="rcab"><button class="rtit" data-act="open" data-id="${r.id}" aria-expanded="${open}">${fs&&!open?`<img class="foto-th movil"${fotoPos(r)} src="${esc(fs)}" alt="" loading="lazy">`:fs?"":pico(Math.max(0,PL.indexOf(platoDe(r))))}<span class="rtx"><h2 class="tit">${esc(r.name)}</h2>${ord==="precio"?`<span class="cost">${eur(costF(r,f)/HEADS())}/pers.</span>`:""}</span></button><button class="mas${enMenu?" on":""}" data-act="${enMenu&&!U.target?"menu":"mas"}" data-id="${r.id}" aria-pressed="${enMenu}" aria-label="${enMenu?"Quitar del menú":"Añadir al menú"}: ${esc(r.name)}" title="${enMenu?"Quitar del menú":"Añadir al menú"}">${ic(enMenu?"ok":"mas")}</button></div>${(()=>{const a=aproxDe(r);return a.length?`<p class="aprox">Precio aproximado: ${esc(a.slice(0,3).join(", ").toLowerCase())}${a.length>3?` y ${a.length-3} más`:""}</p>`:""})()}
+    return `${grupo}<article class="card rc${open?" abierta":""} pl-${Math.max(0,PL.indexOf(platoDe(r)))}">${fs?`<img class="foto-big${open?"":" corta"}"${fotoPos(r)} src="${esc(fs)}" alt="" loading="lazy" data-act="open" data-id="${r.id}">`:""}<div class="rcab"><button class="rtit" data-act="open" data-id="${r.id}" aria-expanded="${open}">${fs&&!open?`<img class="foto-th movil"${fotoPos(r)} src="${esc(fs)}" alt="" loading="lazy">`:fs?"":pico(Math.max(0,PL.indexOf(platoDe(r))))}<span class="rtx"><h2 class="tit">${esc(r.name)}</h2>${ord==="precio"?`<span class="cost">${eur(costF(r,f)/HEADS())}/pers.</span>`:""}</span></button><button class="mas${enMenu?" on":""}" data-act="${enMenu&&!U.target?"menu":"mas"}" data-id="${r.id}" aria-pressed="${enMenu}" aria-label="${enMenu?"Quitar del menú":"Añadir al menú"}: ${esc(r.name)}" title="${enMenu?"Quitar del menú":"Añadir al menú"}">${ic(enMenu?"ok":"mas")}</button></div>
     ${!r.base&&!open&&aporta()&&!(S.aportadas&&S.aportadas[r.id])?`<button class="aplink" data-act="apAbrir" data-id="${r.id}">Aporta esta receta a la comunidad →</button>`:""}
     ${(()=>{/* las etiquetas sirven para filtrar y buscar, pero no se enseñan; solo el aviso de alérgenos del grupo */
       const h=etiquetas(r).alerg.filter(a=>(S.alergias||[]).includes(a));return h.length?`<div class="meta">${h.map(a=>`<span class="tag alg hit">⚠︎ ${esc(a)}</span>`).join("")}</div>`:""})()}
