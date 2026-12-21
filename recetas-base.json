@@ -4549,13 +4549,13 @@
     ],
     "ingredients": [
       {
-        "name": "Galletas",
+        "name": "Galletas (tipo biscuit de té)",
         "qty": "2",
         "unit": "paquete",
         "price": "2.40"
       },
       {
-        "name": "Chocolate negro",
+        "name": "Chocolate negro para cocinar",
         "qty": "200",
         "unit": "g",
         "price": "2.00"
@@ -4567,13 +4567,13 @@
         "price": "1.50"
       },
       {
-        "name": "Café",
+        "name": "Café fuerte ya preparado",
         "qty": "500",
         "unit": "ml",
         "price": "0.60"
       },
       {
-        "name": "Azúcar",
+        "name": "Azúcar en polvo",
         "qty": "2",
         "unit": "cda",
         "price": "0.04"
@@ -4585,7 +4585,7 @@
         "price": "0.25"
       }
     ],
-    "steps": "Bate el huevo con el azúcar y trabaja con la mantequilla blanda hasta tener una crema\nPon el café en un plato hondo\nMoja rápido las galletas en el café y cubre la base de la fuente\nAlterna capas de galleta y crema\nEcha el café sobrante por los bordes y ralla el chocolate por encima\nDeja enfriar un par de horas antes de comer",
+    "steps": "En un plato hondo, mezcla muy bien el huevo con el azúcar. Añade la mantequilla ablandada y trabaja la mezcla con el lomo de un tenedor hasta formar una crema homogénea. Puedes añadir cacao o café soluble si quieres potenciar el sabor\nVierte el café fuerte en un segundo plato hondo. Ve pasando las galletas por el café rápidamente para que se humedezcan y dispón una primera capa de galletas en la base de la fuente\nCubre la capa de galletas con una porción de la crema de mantequilla. Repite el proceso alternando capas de galleta húmeda y crema\nSi te sobra un poco de café, viértelo con cuidado por los bordes. Termina rallando el chocolate negro por encima de toda la tarta y deja enfriar un par de horas antes de comer",
     "source": {
       "name": "guiasparaguias · Masas y postres",
       "url": "https://guiasparaguias.org/cocina/recetas?tipo=postres"
