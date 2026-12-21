@@ -159,6 +159,7 @@ button.lnk{border:0;background:none;padding:0;color:var(--pine);text-decoration:
 .people input.cnt{width:34px;padding:3px 0;text-align:center;font-size:17px;font-weight:700;border:1px solid var(--line);background:var(--surface);-moz-appearance:textfield}
 .people input.cnt::-webkit-inner-spin-button,.people input.cnt::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .remind{background:var(--ochre-bg);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}.remind .row{margin-top:6px}
+.gtog{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit}.gtog small{font:600 13px var(--f-txt,inherit);color:var(--mute);letter-spacing:0}.gtog i{margin-left:auto;font-style:normal;font-size:18px;color:var(--mute);transition:transform .15s}.grp-t.cerrada .gtog i{transform:rotate(-90deg)}.gtog:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
 .ordsel{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}.ordsel select{width:auto;font-size:13px;padding:6px 8px}h3.grp-t{margin:16px 2px 8px}
 .foto-th{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none}.tit{flex:1;min-width:0}
 .pico{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;color:var(--pc);background:color-mix(in srgb,var(--pc) 15%,var(--surface))}.pico svg{width:26px;height:26px}
@@ -1131,7 +1132,9 @@ function vList(){
   const orden=[...list].sort(ord==="precio"?(a,b)=>coste(a)-coste(b):ord==="plato"?(a,b)=>PL.indexOf(platoDe(a))-PL.indexOf(platoDe(b))||az(a,b):az);
   let prev="";
   h+=orden.map(r=>{
-    const grupo=ord==="plato"&&platoDe(r)!==prev?(prev=platoDe(r),`<h3 class="secc grp-t pl-${Math.max(0,PL.indexOf(prev))}">${esc(prev)}</h3>`):"";
+    const cerr=ord==="plato"&&!U.q.trim()&&U.cerr&&U.cerr[platoDe(r)];
+    const grupo=ord==="plato"&&platoDe(r)!==prev?(prev=platoDe(r),`<h3 class="secc grp-t pl-${Math.max(0,PL.indexOf(prev))}${U.cerr&&U.cerr[prev]&&!U.q.trim()?" cerrada":""}"><button class="gtog" data-act="grp" data-k="${esc(prev)}" aria-expanded="${!(U.cerr&&U.cerr[prev]&&!U.q.trim())}"><span>${esc(prev)}</span><small>${orden.filter(x=>platoDe(x)===prev).length}</small><i aria-hidden="true">▾</i></button></h3>`):"";
+    if(cerr)return grupo;
     const open=U.open===r.id,np=RP(r),f=open?factor(r,np):factor(r,RAC()),inMenu=planEntries().filter(e=>e.id===r.id);
     let d="";
     /* tres plegables: ingredientes (abierto de entrada), pasos y nutrición y cocina */
@@ -2101,6 +2104,7 @@ document.addEventListener("click",async e=>{
   if(a==="intro"){intro(0);return}
   if(a==="inicioGo"){U.f=U.f||{};if(U.f.donde==null)U.f.donde=DONDE[SALIDAS[S.salida]?S.salida:"finde"];U.tab="recetas";render();window.scrollTo&&window.scrollTo(0,0);return}
   if(a==="rp"){const r=getR(b.dataset.id);if(r){U.rp=U.rp||{};const d=num(b.dataset.d);if(!d)delete U.rp[r.id];else U.rp[r.id]=Math.min(999,Math.max(1,Math.round(RP(r))+d))}render();return}
+  if(a==="grp"){U.cerr=U.cerr||{};const k=b.dataset.k;if(U.cerr[k])delete U.cerr[k];else U.cerr[k]=true;render();return}
   if(a==="quitaF"){U.f=U.f||{};U.f[b.dataset.k]="";render();return}
   if(a==="paso"){const el=document.getElementById(b.dataset.k);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(a==="inicioF"){U.f=U.f||{};const k=b.dataset.k,v=b.dataset.v;if(k==="coc"){const l=(U.f.coc||"").split("|").filter(Boolean);U.f.coc=(l.includes(v)?l.filter(x=>x!==v):[...l,v]).join("|")}else U.f[k]=U.f[k]===v?"":v;render();return}
