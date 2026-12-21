@@ -126,8 +126,8 @@ details.step4 summary small{display:block;color:var(--mute);font-size:13px}
 @media (prefers-reduced-motion:reduce){.ddm[open] .ddm-l{animation:none}}
 .ddm-l .chkb:last-child{border-bottom:0}
 .dia{border-top:1px solid var(--line);padding:8px 0 4px;margin-top:6px}.dia h3{font-size:16px;margin:2px 0 4px}
-.slot{display:grid;grid-template-columns:74px 1fr;gap:6px;align-items:start;padding:3px 0}
-.slot-m{font-size:13px;color:var(--mute);padding-top:6px;line-height:1.25}.slot-m small{color:var(--ochre);font-weight:600}
+.slot{display:grid;grid-template-columns:142px 1fr;gap:6px;align-items:start;padding:3px 0}
+.slot-m{font-size:13px;color:var(--mute);padding-top:6px;line-height:1.25}.slot-m small{color:var(--ochre);font-weight:600}.tipo-sel{-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%278%27 height=%275%27%3E%3Cpath d=%27M0 0h8L4 5z%27 fill=%27%23888%27/%3E%3C/svg%3E") no-repeat right 1px center;padding-right:12px!important;font:inherit;font-size:11.5px;font-weight:600;color:var(--ochre);border:0;border-bottom:1px dotted currentColor;border-radius:0;padding:2px 0;margin:0;width:auto;max-width:100%;min-height:0;height:auto}.tipo-sel:not(.ov){color:var(--mute);font-weight:400}
 .slot-r{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0}
 .pl{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 2px 3px 8px;font-size:14px;line-height:1.3}
 .nueva{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ochre-bg);border:1px solid var(--ochre);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;font-weight:600}.nueva .btn{flex:none}
@@ -1638,10 +1638,10 @@ function comidasVacias(d){
   MOMS.forEach(m=>{const v=TIPOS_SLOT[t[d+"|"+m]];if(!v)return;if(v[1]==="reunion")pide=pide.filter(x=>x!==m);else if(!pide.includes(m))pide.push(m)});
   return pide.filter(m=>!((p[d+"|"+m]||[]).length));
 }
-function tiposDia(d){
-  const g=SALIDAS[S.salida]?S.salida:"finde",t=S.tipos||{},ov=MOMS.filter(m=>TIPOS_SLOT[t[d+"|"+m]]);
-  const res=ov.length?ov.map(m=>`${m.toLowerCase()}: ${TIPOS_SLOT[t[d+"|"+m]][0].toLowerCase()}`).join(" · "):`todas de ${SALIDAS[g].n.toLowerCase()}`;
-  return `<details class="plg3 tdia" data-k="td${d}"${U.det&&U.det["td"+d]?" open":""}><summary>Tipo de comida · ${esc(res)} <span class="cambiar">Cambiar</span></summary>${MOMS.map(m=>`<div class="row" style="justify-content:space-between"><span>${m}</span><select data-act="tipoSlot" data-k="${d}|${m}" aria-label="Tipo de ${m} del día ${d}" style="width:auto"><option value="">Igual que la salida (${esc(SALIDAS[g].n)})</option>${Object.entries(TIPOS_SLOT).map(([k,v])=>`<option value="${k}"${t[d+"|"+m]===k?" selected":""}>${esc(v[0])}</option>`).join("")}</select></div>`).join("")}</details>`;
+/* el tipo de comida se cambia en la propia comida: «igual que la salida» o uno propio */
+function tipoSel(d,m){
+  const g=SALIDAS[S.salida]?S.salida:"finde",o=(S.tipos||{})[d+"|"+m],ov=TIPOS_SLOT[o]?o:"";
+  return `<select class="tipo-sel${ov?" ov":""}" data-act="tipoSlot" data-k="${d}|${m}" aria-label="Tipo de ${m} del día ${d}"><option value="">${esc(SALIDAS[g].n)}</option>${Object.entries(TIPOS_SLOT).map(([k,v])=>`<option value="${k}"${ov===k?" selected":""}>${esc(v[0])}</option>`).join("")}</select>`;
 }
 function vDias(){
   const D=S.dias||1,al=S.alergias||[];
@@ -1652,11 +1652,10 @@ function vDias(){
   h+=sel.length?`<label class="f">${sinDia.length?"Sin día (cuentan una vez)":"Recetas del menú"}</label>${sinDia.length?`<div class="slot-r">${sinDia.map(r=>`<span class="pl${U.aj===r.id&&U.ajAt==="top"?" on":""}">${plName(r,"top")}<button class="x" data-act="menu" data-id="${r.id}" aria-label="Quitar ${esc(r.name)} del menú">✕</button></span>`).join("")}</div>${ajAqui("top")}`:`<p class="msg" style="margin:0 0 6px">Todas puestas en un día.</p>`}`:"";
   if(sel.length)for(let d=1;d<=D;d++){
     h+=`<div class="dia"><div class="dia-h"><h3>Día ${d}</h3><div class="dia-s"><select data-act="actDia" data-k="${d}" aria-label="Actividad del día ${d}">${Object.entries(ACT).map(([k,v])=>`<option value="${k}" ${actDia(d)===k?"selected":""}>${v.n}</option>`).join("")}</select><select data-act="climaDia" data-k="${d}" aria-label="Clima del día ${d}">${Object.entries(CLIMA).map(([k,v])=>`<option value="${k}" ${climaDia(d)===k?"selected":""}>${v.n}</option>`).join("")}</select></div></div>`;
-    h+=tiposDia(d);
     for(const m of MOMS){
       const ids=(S.plan&&S.plan[d+"|"+m])||[];
       const cs=costeSlot(d,m);
-      h+=`<div class="slot"><span class="slot-m">${m}${TIPOS_SLOT[(S.tipos||{})[d+"|"+m]]?`<br><small>${esc(TIPOS_SLOT[S.tipos[d+"|"+m]][0])}</small>`:""}${cs>0?`<br><small>${eur(cs)}</small>`:""}</span><div class="slot-r">${ids.map((id,i)=>{if(id===CASA)return `<span class="pl casa">De casa<button class="x" data-act="plDel" data-k="${d}|${m}" data-i="${i}" aria-label="Quitar «de casa»">✕</button></span>`;const r=getM(id);if(!r)return "";
+      h+=`<div class="slot"><span class="slot-m">${m}<br>${tipoSel(d,m)}${cs>0?`<br><small>${eur(cs)}</small>`:""}</span><div class="slot-r">${ids.map((id,i)=>{if(id===CASA)return `<span class="pl casa">De casa<button class="x" data-act="plDel" data-k="${d}|${m}" data-i="${i}" aria-label="Quitar «de casa»">✕</button></span>`;const r=getM(id);if(!r)return "";
         const warnA=etiquetas(r).alerg.filter(a=>al.includes(a));
         return `<span class="pl${U.aj===id&&U.ajAt===d+"|"+m?" on":""}">${plName(r,d+"|"+m)}${warnA.length?`<small class="w"> · ⚠︎ ${esc(warnA.join(", ").toLowerCase())}</small>`:""}${S.veg&&!r.suelto&&vegAdapta(r)===false?(a=>a?`<small class="vg"> · vegetarianos: ${esc(corto(a))}</small>`:`<small class="w"> · sin opción vegetariana</small>`)(altVeg(r)):""}<button class="x" data-act="plDel" data-k="${d}|${m}" data-i="${i}" aria-label="Quitar ${esc(r.name)}">✕</button></span>`}).join("")}
         <select class="pladd" data-act="plAdd" data-k="${d}|${m}" aria-label="Añadir a ${m} del día ${d}"><option value="">+ añadir</option><option value="__buscar">Buscar en recetas…</option>${ids.includes(CASA)?"":`<option value="${CASA}">De casa (no se compra)</option>`}${optRecetas(m)}</select></div></div>${ajAqui(d+"|"+m)}`;
