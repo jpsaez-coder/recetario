@@ -519,6 +519,30 @@ header.top.banda .ppl{background:var(--surface);color:var(--ink);box-shadow:0 1p
 @media (min-width:1100px){.gpanel{grid-template-columns:repeat(3,1fr);gap:16px}.gtile{min-height:170px;padding:22px}.gtile svg{width:36px;height:36px}.gtile.ancha{grid-column:span 2;min-height:170px}#app[data-tab="guia"]:has(.gpanel){display:block}}
 .dias-fila{justify-content:flex-start;gap:14px;align-items:center}.dias-fila .people{padding:3px;gap:4px;width:auto;flex:none}.dias-fila .step{width:32px;height:32px;font-size:18px}.dias-fila .people b{min-width:24px;font-size:16px}
 .ifila.dos>div:first-child .grp{flex-direction:column;align-items:flex-start;width:auto;flex-wrap:nowrap}.vegcol .msg{display:none}.vegcol .row{margin:0;flex-wrap:nowrap}.ifila.dos{flex-wrap:nowrap}.vegcol .people{padding:5px 4px;gap:2px}.vegcol .step{width:34px;height:34px}.vegcol .people b{min-width:22px}
+/* iPad (1.79.1): Inicio sin desbordes, píldora del grupo legible y filas de pliegue más compactas */
+@media (min-width:1100px){
+.inicio{background:transparent;box-shadow:none;overflow:visible}
+.inicio .icols{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+.inicio .icol{min-width:0}
+.inicio .icol:nth-child(3){grid-column:1/-1}
+.inicio .icol:nth-child(3) .opcs{grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px}
+.inicio .iacc{justify-content:flex-start;margin:20px 0 0}
+}
+@media (min-width:1500px){
+.inicio .icols{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
+.inicio .icol:nth-child(3){grid-column:auto}
+.inicio .icol:nth-child(3) .opcs{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+}
+.inicio .icol>.isec:first-child{margin-top:0}
+header.top.banda .ppl .pplk{color:var(--mute)!important}
+@media (min-width:700px) and (max-width:1099px){
+.inicio .icols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.inicio .icol{min-width:0}
+.inicio .icol:nth-child(3){grid-column:1/-1}
+.inicio .icol>.isec:first-child{margin-top:0}
+.inicio .icol:nth-child(3)>.isec:first-child{margin-top:18px}
+.inicio{border-radius:20px;overflow:hidden}
+}
 </style>
 </head>
 <body>
